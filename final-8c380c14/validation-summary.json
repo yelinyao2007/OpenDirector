@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "sha": "8c380c14c6dd43fd84f919b54250c59a2711a826",
+    "run_id": null,
+    "run_attempt": null,
+    "job": null,
+    "platform": "Linux",
+    "python": "3.12.3",
+    "pytest": "9.1.1",
+    "selection": "",
+    "keyword": "",
+    "paths": [
+      "tests"
+    ],
+    "ignore": null,
+    "ignore_glob": null,
+    "started_at": "2026-12-05T09:28:13.997468+00:00"
+  },
+  "complete": true,
+  "collection_complete": true,
+  "collected_count": 3877,
+  "deselected_count": 0,
+  "exit_status": 1,
+  "wall_seconds": 1398.5905328650042,
+  "counts": {
+    "passed": 3752,
+    "skipped": 121,
+    "failed": 4
+  },
+  "layers": {
+    "ready": 3797,
+    "merge": 68,
+    "nightly": 12
+  },
+  "base_sha": "322f98c317322c1ac12541093719c890507b51b0",
+  "failed_tests": [
+    "tests/test_assistant_conversations.py::test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects",
+    "tests/test_bench_creation_projects.py::test_cold_open_fixture_outlives_the_edit_lease",
+    "tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused]",
+    "tests/test_motion_wave1.py::test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel"
+  ],
+  "resolved_modules": {
+    "core": 110,
+    "agent-cli": 28,
+    "media": 33,
+    "total": 171,
+    "duplicates": 0,
+    "missing": 0
+  }
+}

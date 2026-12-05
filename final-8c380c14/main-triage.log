@@ -1,0 +1,25 @@
+........................................................................ [ 96%]
+.FF                                                                      [100%]
+=================================== FAILURES ===================================
+_______ test_cli_and_agent_generation_apply_real_admission[paused-agent] _______
+tests/test_capability_acceptance.py:596: in test_cli_and_agent_generation_apply_real_admission
+    assert receipt['status'] == 'rejected'
+E   AssertionError: assert 'accepted' == 'rejected'
+E     
+E     - rejected
+E     + accepted
+__ test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel ___
+tests/test_motion_wave1.py:605: in test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel
+    assert final_status and final_status["status"] == "done", final_status
+E   AssertionError: None
+E   assert (None)
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_capability_acceptance.py::test_cli_and_agent_generation_apply_real_admission[paused-agent]
+FAILED tests/test_motion_wave1.py::test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel
+2 failed, 73 passed, 1 warning in 81.12s (0:01:21)

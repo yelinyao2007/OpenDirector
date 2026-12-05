@@ -1,0 +1,35 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+________________ test_cold_open_fixture_outlives_the_edit_lease ________________
+tests/test_bench_creation_projects.py:69: in test_cold_open_fixture_outlives_the_edit_lease
+    result = bench.scenario_cold_open(tmp_path, commits=40, nodes=5, projects_count=0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/bench_creation_projects.py:168: in scenario_cold_open
+    add_saves(projects, project_id, session, commits, nodes)
+scripts/bench_creation_projects.py:135: in add_saves
+    projects.execute(
+packages/core/src/opendirector/infrastructure/creation_projects.py:221: in execute
+    return command_dispatcher().execute(
+packages/core/src/opendirector/application/creation_commands.py:43: in execute
+    return CreationCanvas(projects).execute(command, session=session, source=source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_canvas.py:313: in execute
+    return self.projects.commit(command, lambda before: self.apply(before, command), session=session, source=source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/creation_publication.py:91: in commit
+    return self._commit(command, apply, session, source, files, deletes, with_history)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/creation_publication.py:105: in _commit
+    self._lease(db, command.projectId, path, session)
+packages/core/src/opendirector/infrastructure/creation_projects.py:103: in _lease
+    raise ProjectError('工程已关闭或会话已过期，请重新打开后保存。', 409, code='session_expired')
+E   opendirector.domain.projects.ProjectError: 工程已关闭或会话已过期，请重新打开后保存。
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_bench_creation_projects.py::test_cold_open_fixture_outlives_the_edit_lease
+1 failed, 2 passed, 1 warning in 5.76s

@@ -1,0 +1,506 @@
+........................................................................ [  1%]
+.........................sssssssssssssss................................ [  3%]
+........................................................................ [  5%]
+...........................................F............................ [  7%]
+.........................F.............................................. [  9%]
+........................................................................ [ 11%]
+...................F.................................................... [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+................................................ss...................... [ 44%]
+.....................sssssssssssssss.................................... [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+...........................................ss........................... [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+...........................F............................................ [ 68%]
+.......sssssss.......................................................... [ 70%]
+............ssssssssssssssssss.s............................ssssssssssss [ 72%]
+sssssssssssssssssssssssssssssssssssssssssssss........................... [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+................s....s..ss...................................            [100%]
+=================================== FAILURES ===================================
+_ test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects _
+
+assistant = (<starlette.testclient.TestClient object at 0x7f7fec532d50>, '/api/creation/projects/22107a75-b86f-4253-ad78-f99ac3e8381d/assistant', [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7fede6a1b0>
+tmp_path = PosixPath('/tmp/pytest-of-yyl/pytest-26/test_timeline_edit_finishes_in0')
+
+    def test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects(assistant, monkeypatch, tmp_path):
+        client, path, _ = assistant
+        project = path.removesuffix('/assistant')
+        pid = project.rsplit('/', 1)[1]
+        origin = client.get(path).json()['conversationId']
+        other_id, editor_id, turn, follow_up = (str(uuid4()) for _ in range(4))
+        other = f'/api/creation/projects/{other_id}'
+        created = client.post(other + '/commands', json={'type': 'project.create', 'projectId': other_id,
+            'commandId': str(uuid4()), 'payload': {'name': 'Other project'}}).json()
+        assert created['status'] == 'applied', created
+        assert client.post(project + '/open').status_code == 200
+        document = {'id': editor_id, 'projectId': pid, 'kind': 'timeline', 'data': {
+            'fps': 24, 'width': 128, 'height': 96, 'tracks': [{'id': 'v', 'kind': 'visual', 'title': 'Visual'}]}}
+        created = client.post(project + '/commands', json={'type': 'editor.create', 'projectId': pid,
+            'commandId': str(uuid4()), 'payload': {'document': document}}).json()
+        assert created['status'] == 'applied', created
+    
+        resume = threading.Event()
+        sessions = []
+        async def edit(self, run, gateway):
+            sessions.append(run.session)
+            if str(run.turn_id) == follow_up:
+                assert run.messages[-1]['content'] == 'Write the note'
+                yield {'type': 'tool', 'id': 'note', 'name': 'execute_command', 'status': 'running'}
+                result = await gateway.call('note', 'execute_command', {'type': 'asset.writeText',
+                    'payload': {'name': 'note.md', 'text': 'Follow-up'}})
+                assert result.value.get('status') == 'applied', result
+                yield {'type': 'tool', 'id': 'note', 'name': 'execute_command', 'status': 'complete'}
+                yield {'type': 'delta', 'text': 'Note ready'}
+                return
+            assert str(run.turn_id) == turn
+            yield {'type': 'delta', 'text': 'Editing'}
+            assert await asyncio.to_thread(resume.wait, 10)
+            yield {'type': 'tool', 'id': 'cut', 'name': 'execute_command', 'status': 'running'}
+            result = await gateway.call('cut', 'execute_command', {'type': 'editor.save',
+                'expectedVersions': [{'objectType': 'editor_document', 'id': editor_id, 'revision': 1}],
+                'payload': {'document': {**document, 'revision': 1, 'data': {**document['data'], 'fps': 30}}}})
+            assert result.value.get('status') == 'applied', result
+            yield {'type': 'tool', 'id': 'cut', 'name': 'execute_command', 'status': 'complete'}
+            yield {'type': 'delta', 'text': ' complete'}
+    
+        monkeypatch.setattr(agent.AgentRuntimes, 'stream', runtime_stream)
+        monkeypatch.setattr(NativeRuntime, 'stream', edit)
+        monkeypatch.setattr(LocalProjects, 'LEASE_SECONDS', 1.5)
+        store = LocalProjects(tmp_path)
+        def agent_lease():
+            with store.transaction() as db:
+                return db.execute('SELECT project_id, expires FROM sessions WHERE id=?',
+                                  (store.agent_session_key(sessions[0]),)).fetchone()
+    
+        disconnect_turn(client, path, turn, conversation_id=origin)
+        try:
+            queued = client.post(path + '/messages', json={'id': follow_up, 'runtime': 'default',
+                'conversationId': origin, 'text': 'Write the note', 'modelId': str(uuid4())})
+            assert queued.status_code == 202 and queued.json()['turnId'] == turn, queued.text
+            initial = agent_lease()
+            assert initial[0] == pid
+            assert client.post(other + '/open').status_code == 200
+            other_chat = client.get(other + '/assistant').json()
+            assert other_chat['conversationId'] != origin
+            assert not other_chat['messages']
+            late = client.post(path + '/messages', json={'id': str(uuid4()), 'runtime': 'default',
+                'conversationId': origin, 'text': 'No longer editing this project'})
+            assert late.status_code == 409 and late.json()['code'] == 'session_expired'
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline and agent_lease()[1] == initial[1]:
+                time.sleep(0.02)
+>           assert agent_lease()[1] > initial[1], 'the source project lease must renew while the browser is away'
+E           AssertionError: the source project lease must renew while the browser is away
+E           assert 1796462959.1657376 > 1796462976.9980392
+
+tests/test_assistant_conversations.py:180: AssertionError
+________________ test_cold_open_fixture_outlives_the_edit_lease ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-yyl/pytest-26/test_cold_open_fixture_outlive0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7feea0e390>
+
+    def test_cold_open_fixture_outlives_the_edit_lease(tmp_path, monkeypatch):
+        # Preparation here lasts several times the lease, so without renewal the write
+        # loop would fail with an expired session before any operation is measured.
+        monkeypatch.setattr(LocalProjects, 'LEASE_SECONDS', 0.5)
+>       result = bench.scenario_cold_open(tmp_path, commits=40, nodes=5, projects_count=0)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_bench_creation_projects.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/bench_creation_projects.py:167: in scenario_cold_open
+    project_id, session = create_project(projects, "Bench", nodes)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/bench_creation_projects.py:89: in create_project
+    projects.execute(
+packages/core/src/opendirector/infrastructure/creation_projects.py:221: in execute
+    return command_dispatcher().execute(
+packages/core/src/opendirector/application/creation_commands.py:27: in execute
+    return CreationAssets(projects).execute(
+packages/core/src/opendirector/application/creation_assets.py:110: in execute
+    return self.write_text(command, session=session, source=source, provenance=provenance)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_assets.py:188: in write_text
+    writer = self.uploads.begin(command.projectId, handle, session, name, expected_kind='text',
+packages/core/src/opendirector/infrastructure/creation_uploads.py:154: in begin
+    self._scope(db, project_id, session, trusted)
+packages/core/src/opendirector/infrastructure/creation_uploads.py:134: in _scope
+    self.projects._lease(db, project_id, path, session)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <opendirector.infrastructure.creation_projects.CreationProjects object at 0x7f7fec504b30>
+db = <sqlite3.Connection object at 0x7f7fee66b880>
+project_id = UUID('daae042d-b812-413e-a6d5-40c4bef195e0')
+path = PosixPath('/tmp/pytest-of-yyl/pytest-26/test_cold_open_fixture_outlive0/projects/Bench')
+session = 'bf9e3178-1421-423a-80b4-598b7fbe6efa', browser_only = False
+
+    def _lease(self, db, project_id, path, session, *, browser_only=False):
+        if session is None:
+            raise ProjectError('修改工程需要已打开的会话。', 409)
+        identifier(session)
+        agent_key = session if browser_only else self.local.agent_session_key(session)
+        lease = db.execute('SELECT path FROM sessions WHERE id IN (?,?) AND project_id=? AND expires>?',
+                           (session, agent_key, str(project_id), time.time())).fetchone()
+        if lease is None:
+            # A stable code lets the page renew its lease and resend instead of failing every save.
+>           raise ProjectError('工程已关闭或会话已过期，请重新打开后保存。', 409, code='session_expired')
+E           opendirector.domain.projects.ProjectError: 工程已关闭或会话已过期，请重新打开后保存。
+
+packages/core/src/opendirector/infrastructure/creation_projects.py:103: ProjectError
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7f7feea0d520>, UUID('daee940a-6ff9-421e-a787-6f57aef3434d'), '00ed1da4-8f8a-48bd-9453-af6daeffd68b')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'download', denial = 'paused'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7f7fedcf67b0>
+config = {'id': 'bbcd2430-eada-4113-a626-0a838eac625b', 'kind': 'image', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'demo', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-05T09:30:41.232325+00:00', 'models': [{'i...n': {'support': 'supported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'paused'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'available' == 'unavailable'
+E         
+E         - unavailable
+E         ? --
+E         + available
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "daee940a-6ff9-421e-a787-6f57aef3434d", "job_id": "f9dbca21-09b9-5e56-b51d-d14e2935af85", "stage": "download", "error_type": "TimeoutException"}
+__ test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel ___
+
+tmp_path = PosixPath('/tmp/pytest-of-yyl/pytest-26/test_wave1_real_headless_chrom0')
+
+    def test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel(tmp_path):
+        try:
+            find_chrome_binary()
+            ffmpeg_bin = find_ffmpeg_binary()
+        except ProjectError:
+            pytest.skip("Chrome or FFmpeg unavailable")
+    
+        store = LocalProjects(tmp_path)
+        _, assets, pid, session = _create_project_and_session(store)
+    
+        vid_path = tmp_path / "tones.mp4"
+        subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=0x1144AA:s=320x180:d=3:r=15",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=440:d=1:r=48000",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=880:d=1:r=48000",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=1760:d=1:r=48000",
+                "-filter_complex",
+                "[1:a][2:a][3:a]concat=n=3:v=0:a=1[a]",
+                "-map",
+                "0:v",
+                "-map",
+                "[a]",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                str(vid_path),
+            ],
+            check=True,
+        )
+        vid_aid = _register_file_asset(assets, pid, session, "tones.mp4", vid_path.read_bytes(), "video")
+        img_aid = _register_file_asset(assets, pid, session, "magenta.png", _make_png_bytes((220, 40, 180)), "image")
+    
+        import threading
+        import uvicorn
+    
+        app = create_app(store=store)
+        import socket
+    
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        sock.close()
+    
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error"))
+        srv_thread = threading.Thread(target=server.run, daemon=True)
+        srv_thread.start()
+        try:
+            base_url = f"http://127.0.0.1:{port}"
+            deadline = time.monotonic() + 10.0
+            while time.monotonic() < deadline:
+                try:
+                    r = httpx.get(f"{base_url}/api/health", headers=HEADERS, timeout=1.0)
+                    if r.status_code == 200:
+                        break
+                except Exception:
+                    time.sleep(0.1)
+    
+            web = {
+                "version": 1,
+                "baseWidth": 320,
+                "baseHeight": 180,
+                "theme": {"background": "#000000", "accentColor": "#FFFFFF", "textColor": "#FFFFFF"},
+                "html": (
+                    '<div data-clip-id="bg-img" data-track="video" data-media-kind="image" data-start="0" data-end="2.5" data-enter="none" data-exit="none" '
+                    'style="position:absolute;inset:0;"><img data-media-index="0" style="width:100%;height:100%;object-fit:cover;" /></div>'
+                    '<div data-clip-id="tone-vid" data-track="video" data-media-kind="video" data-start="1.0" data-end="2.0" data-media-offset="1.5" data-enter="none" data-exit="none" '
+                    'style="position:absolute;right:8px;bottom:8px;width:80px;height:45px;"><video data-media-index="0" muted playsinline preload="auto"></video></div>'
+                ),
+                "css": "",
+                "script": "",
+                "overrides": {},
+            }
+    
+            start_resp = httpx.post(
+                f"{base_url}/api/creation/motion/render-jobs",
+                headers=HEADERS,
+                json={
+                    "projectId": str(pid),
+                    "web": web,
+                    "width": 320,
+                    "height": 180,
+                    "fps": 10,
+                    "duration": 2.5,
+                    "mediaBindings": [
+                        {"id": "slot-img", "assetId": img_aid, "kind": "image", "title": "magenta", "src": "blob:http://127.0.0.1/fake-img"},
+                        {"id": "slot-vid", "assetId": vid_aid, "kind": "video", "title": "tones", "src": "blob:http://127.0.0.1/fake-vid"},
+                    ],
+                    "audioVolume": 1.0,
+                    "videoAudioVolume": 1.0,
+                },
+                timeout=15.0,
+            )
+            assert start_resp.status_code == 200, start_resp.text
+            job_id = start_resp.json()["jobId"]
+    
+            deadline = time.monotonic() + 30.0
+            final_status = None
+            while time.monotonic() < deadline:
+                st = httpx.get(f"{base_url}/api/creation/motion/render-jobs/{job_id}", headers=HEADERS, timeout=5.0).json()
+                if st["status"] in {"done", "failed", "cancelled"}:
+                    final_status = st
+                    break
+                time.sleep(0.15)
+>           assert final_status and final_status["status"] == "done", final_status
+E           AssertionError: None
+E           assert (None)
+
+tests/test_motion_wave1.py:605: AssertionError
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [5] tests/test_agent_visual_gate.py:230: run with the five pinned Harness CLIs installed
+SKIPPED [2] tests/test_agent_visual_gate.py:308: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [8] tests/test_agent_visual_gate.py:411: Opt in by naming this runtime in OPENDIRECTOR_VISUAL_GATE
+SKIPPED [1] tests/test_deepseek_engine.py:24: requires installed dsh CLI
+SKIPPED [1] tests/test_deepseek_engine.py:160: requires the native Windows ACL SDK
+SKIPPED [12] tests/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/test_jiuwenswarm_engine.py:19: requires installed JiuwenSwarm Process CLI
+SKIPPED [1] tests/test_jiuwenswarm_media.py:83: requires installed JiuwenSwarm and FFmpeg
+SKIPPED [2] tests/test_native_runtime.py:474: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/test_native_runtime.py:551: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/test_native_runtime.py:642: Set OPENDIRECTOR_REAL_WINDOWS_PIPELINE=1 to qualify OpenCode on Windows PowerShell 5.1
+SKIPPED [1] tests/test_native_runtime.py:816: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [1] tests/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_windows_git_control_pipe.py:45: Windows desktop control pipe
+SKIPPED [1] tests/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:90: Windows process tree test
+FAILED tests/test_assistant_conversations.py::test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects
+FAILED tests/test_bench_creation_projects.py::test_cold_open_fixture_outlives_the_edit_lease
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused]
+FAILED tests/test_motion_wave1.py::test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel
+4 failed, 3752 passed, 121 skipped, 1 warning in 1398.43s (0:23:18)
