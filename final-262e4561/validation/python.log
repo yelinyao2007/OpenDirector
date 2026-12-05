@@ -1,0 +1,335 @@
+........................................................................ [  1%]
+..............................sssssssssssssss........................... [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+................................F......................ss............... [ 43%]
+............................sssssssssssssss............................. [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+....................................................ss.................. [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+...........................................F............................ [ 66%]
+.......................sssssss.......................................... [ 68%]
+............................ssssssssssssssssss.s........................ [ 70%]
+....sssssssssssssssssssssssssssssssssssssssssssssssssssssssss........... [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+............................................s....s..ss.................. [ 99%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+_ test_batch_results_are_presented_without_execution_nodes_and_hidden_batches_do_not_pop_up[False] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x790ac8f8f0b0>, UUID('35a13fe5-057b-488d-b305-04dd193601e3'), 'f0080d4e-bae8-427d-a6cb-594fb279720a')
+hide_origin = False
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize('hide_origin', [False, True])
+    async def test_batch_results_are_presented_without_execution_nodes_and_hidden_batches_do_not_pop_up(project, hide_origin):
+        class HeldImages(Images):
+            async def generate(self, config, task, submitted):
+                self.started.set()
+                await self.finish.wait()
+                return await super().generate(config, task, submitted)
+        store, pid, session = project
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save('image', 'http://127.0.0.1:12345/v1', 'test-image', '',
+            connection_type='self_hosted', protocol='openai', auth_mode='none')
+        provider = HeldImages()
+        runner = CreationGeneration(store, configs, provider)
+        item, spec = media(project, 'image')
+        assert send(store, pid, 'generationSpec.update', session=session, versions=[ver('generation_spec', spec)],
+            spec=spec.model_copy(update={'modelConfigId': UUID(config['id']), 'prompt': 'A batch of images'})).status == 'applied'
+        batch_id = uuid4()
+        await submit(runner, project, spec.id, item.id, batch_id=batch_id)
+>       additional, receipt = await submit(runner, project, spec.id, item.id, 'candidate_only', batch_id=batch_id, additional=True)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_creation_workflow.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_creation_workflow.py:33: in submit
+    receipt = await runner.execute(command, session=session)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_generation.py:544: in execute
+    return await asyncio.shield(continuation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_generation.py:536: in finish
+    await self.recover(str(command.projectId), str(job_id))
+packages/core/src/opendirector/application/creation_generation.py:761: in recover
+    pinned = str(self.directory(project_id))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_generation.py:120: in directory
+    return self.projects._find(db, project_id)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/creation_catalog.py:126: in _find
+    with self._publication_lock(project_id).acquire(timeout=0):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-main700-wheel-env/lib/python3.12/site-packages/filelock/_api.py:1059: in acquire
+    self._poll_until_acquired(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <filelock._unix.UnixFileLock object at 0x790ac8cdbf20>, blocking = True
+cancel_check = None, timeout = 0, poll_interval = 0.05
+start_time = 49423.218755667
+
+    def _poll_until_acquired(
+        self,
+        *,
+        blocking: bool,
+        cancel_check: Callable[[], bool] | None,
+        timeout: float,
+        poll_interval: float,
+        start_time: float,
+    ) -> None:
+        lock_id = id(self)
+        lock_filename = self.lock_file
+        attempt = 0
+        while True:
+            self._raise_if_inherited()
+            if not self.is_locked:
+                self._try_break_expired_lock()
+                _LOGGER.debug("Attempting to acquire lock %s on %s", lock_id, lock_filename)
+                self._acquire_with_fork_tracking()
+                self._raise_if_inherited()
+            if self.is_locked:
+                _LOGGER.debug("Lock %s acquired on %s", lock_id, lock_filename)
+                return
+            if self._check_give_up(
+                blocking=blocking,
+                cancel_check=cancel_check,
+                timeout=timeout,
+                start_time=start_time,
+            ):
+>               raise Timeout(lock_filename)
+E               filelock._error.Timeout: The file lock '/tmp/pytest-of-yyl/pytest-39/test_batch_results_are_present0/.opendirector/creation-publication-locks/35a13fe5-057b-488d-b305-04dd193601e3.lock' could not be acquired.
+
+../pr685-main700-wheel-env/lib/python3.12/site-packages/filelock/_api.py:1231: Timeout
+__ test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel ___
+
+tmp_path = PosixPath('/tmp/pytest-of-yyl/pytest-39/test_wave1_real_headless_chrom0')
+
+    def test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel(tmp_path):
+        try:
+            find_chrome_binary()
+            ffmpeg_bin = find_ffmpeg_binary()
+        except ProjectError:
+            pytest.skip("Chrome or FFmpeg unavailable")
+    
+        store = LocalProjects(tmp_path)
+        _, assets, pid, session = _create_project_and_session(store)
+    
+        vid_path = tmp_path / "tones.mp4"
+        subprocess.run(
+            [
+                ffmpeg_bin,
+                "-y",
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=0x1144AA:s=320x180:d=3:r=15",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=440:d=1:r=48000",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=880:d=1:r=48000",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=f=1760:d=1:r=48000",
+                "-filter_complex",
+                "[1:a][2:a][3:a]concat=n=3:v=0:a=1[a]",
+                "-map",
+                "0:v",
+                "-map",
+                "[a]",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                str(vid_path),
+            ],
+            check=True,
+        )
+        vid_aid = _register_file_asset(assets, pid, session, "tones.mp4", vid_path.read_bytes(), "video")
+        img_aid = _register_file_asset(assets, pid, session, "magenta.png", _make_png_bytes((220, 40, 180)), "image")
+    
+        import threading
+        import uvicorn
+    
+        app = create_app(store=store)
+        import socket
+    
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        sock.close()
+    
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error"))
+        srv_thread = threading.Thread(target=server.run, daemon=True)
+        srv_thread.start()
+        try:
+            base_url = f"http://127.0.0.1:{port}"
+            deadline = time.monotonic() + 10.0
+            while time.monotonic() < deadline:
+                try:
+                    r = httpx.get(f"{base_url}/api/health", headers=HEADERS, timeout=1.0)
+                    if r.status_code == 200:
+                        break
+                except Exception:
+                    time.sleep(0.1)
+    
+            web = {
+                "version": 1,
+                "baseWidth": 320,
+                "baseHeight": 180,
+                "theme": {"background": "#000000", "accentColor": "#FFFFFF", "textColor": "#FFFFFF"},
+                "html": (
+                    '<div data-clip-id="bg-img" data-track="video" data-media-kind="image" data-start="0" data-end="2.5" data-enter="none" data-exit="none" '
+                    'style="position:absolute;inset:0;"><img data-media-index="0" style="width:100%;height:100%;object-fit:cover;" /></div>'
+                    '<div data-clip-id="tone-vid" data-track="video" data-media-kind="video" data-start="1.0" data-end="2.0" data-media-offset="1.5" data-enter="none" data-exit="none" '
+                    'style="position:absolute;right:8px;bottom:8px;width:80px;height:45px;"><video data-media-index="0" muted playsinline preload="auto"></video></div>'
+                ),
+                "css": "",
+                "script": "",
+                "overrides": {},
+            }
+    
+            start_resp = httpx.post(
+                f"{base_url}/api/creation/motion/render-jobs",
+                headers=HEADERS,
+                json={
+                    "projectId": str(pid),
+                    "web": web,
+                    "width": 320,
+                    "height": 180,
+                    "fps": 10,
+                    "duration": 2.5,
+                    "mediaBindings": [
+                        {"id": "slot-img", "assetId": img_aid, "kind": "image", "title": "magenta", "src": "blob:http://127.0.0.1/fake-img"},
+                        {"id": "slot-vid", "assetId": vid_aid, "kind": "video", "title": "tones", "src": "blob:http://127.0.0.1/fake-vid"},
+                    ],
+                    "audioVolume": 1.0,
+                    "videoAudioVolume": 1.0,
+                },
+                timeout=15.0,
+            )
+            assert start_resp.status_code == 200, start_resp.text
+            job_id = start_resp.json()["jobId"]
+    
+            deadline = time.monotonic() + 30.0
+            final_status = None
+            while time.monotonic() < deadline:
+                st = httpx.get(f"{base_url}/api/creation/motion/render-jobs/{job_id}", headers=HEADERS, timeout=5.0).json()
+                if st["status"] in {"done", "failed", "cancelled"}:
+                    final_status = st
+                    break
+                time.sleep(0.15)
+>           assert final_status and final_status["status"] == "done", final_status
+E           AssertionError: None
+E           assert (None)
+
+tests/test_motion_wave1.py:605: AssertionError
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [5] tests/test_agent_visual_gate.py:230: run with the five pinned Harness CLIs installed
+SKIPPED [2] tests/test_agent_visual_gate.py:308: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [8] tests/test_agent_visual_gate.py:411: Opt in by naming this runtime in OPENDIRECTOR_VISUAL_GATE
+SKIPPED [1] tests/test_deepseek_engine.py:24: requires installed dsh CLI
+SKIPPED [1] tests/test_deepseek_engine.py:160: requires the native Windows ACL SDK
+SKIPPED [12] tests/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/test_jiuwenswarm_engine.py:19: requires installed JiuwenSwarm Process CLI
+SKIPPED [1] tests/test_jiuwenswarm_media.py:83: requires installed JiuwenSwarm and FFmpeg
+SKIPPED [2] tests/test_native_runtime.py:474: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/test_native_runtime.py:551: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/test_native_runtime.py:642: Set OPENDIRECTOR_REAL_WINDOWS_PIPELINE=1 to qualify OpenCode on Windows PowerShell 5.1
+SKIPPED [1] tests/test_native_runtime.py:816: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [1] tests/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_windows_git_control_pipe.py:45: Windows desktop control pipe
+SKIPPED [1] tests/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:90: Windows process tree test
+FAILED tests/test_creation_workflow.py::test_batch_results_are_presented_without_execution_nodes_and_hidden_batches_do_not_pop_up[False]
+FAILED tests/test_motion_wave1.py::test_wave1_real_headless_chrome_export_audio_sync_stage_upload_and_cancel
+2 failed, 3854 passed, 121 skipped, 1 warning in 1555.02s (0:25:55)
