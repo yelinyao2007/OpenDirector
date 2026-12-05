@@ -3,7 +3,13 @@
 Tested source: `526afd6b4d0ef152169b1f78dc219111a1a60ac6`.
 Target main: `93bd25b08a53633c08a9d904b1043e8cf6c2de65`.
 
-These are synthetic, isolated fixtures. The real OpenDirector application, shared business commands, file validation, provider adapter and persistence run against mocked NextLabs/MAGI HTTP. No real provider account, upload, billing, generation quality, audio output or provider latency is verified. Generated MP4s contain a four-second 320x180 test pattern, not native 1080p model output. Audio generation is disabled.
+The workflow artifacts described below are synthetic, isolated fixtures. The real OpenDirector application, shared business commands, file validation, provider adapter and persistence run against mocked NextLabs/MAGI HTTP. No real provider account, upload, billing, generation quality, audio output or provider latency is verified. Generated MP4s contain a four-second 320x180 test pattern, not native 1080p model output. Audio generation is disabled.
+
+## Supplemental user-run sample
+
+[Real MAGI-2 sample reported by the user](real-magi-2/README.md): original 1920×1080 video, media probe and checksum. Keep its user-attested provider provenance distinct from the independently checked file properties and the mocked workflows below. The source revision and provider/upload receipts for this sample are not available.
+
+[用户实测补充](real-magi-2/README.md)：保留原始 1080p 视频，附媒体检查与校验和；区分用户提供的服务商来源说明、独立核验的文件属性和下方模拟工作流。尚未提供样片对应的代码版本及生成／上传回执。
 
 ## Workflows
 

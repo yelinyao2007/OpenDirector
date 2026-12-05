@@ -1,0 +1,23 @@
+{
+  "original_filename": "视频 8.mp4",
+  "published_filename": "video-8.mp4",
+  "sha256": "74387d655bcd5e6374c1a8525c6dc6d1aed98b7e25be5e63048bc75c9eb0a9b0",
+  "bytes": 4380242,
+  "provenance": "User reports this file was generated in their own 1080p MAGI-2 test. Provider origin is user attestation, not independently established by media metadata.",
+  "media_verification": {
+    "full_audio_video_decode": "passed: ffmpeg -v error -i video-8.mp4 -f null -; exit 0, no errors",
+    "video": "H.264, 1920x1080, 25 fps",
+    "duration_seconds": 5.2,
+    "audio": "AAC, stereo, 44100 Hz",
+    "mean_audio_dbfs": -19.3,
+    "max_audio_dbfs": -0.5,
+    "sampled_frames": "Inspected: two period-costume characters; reclining character sits up."
+  },
+  "not_established": [
+    "Exact generating source revision",
+    "Generation prompt and references",
+    "Provider task ID and submission/result receipt",
+    "NextLabs upload receipt or use",
+    "Native generated audio provenance or audio quality"
+  ]
+}
