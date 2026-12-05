@@ -1,0 +1,50 @@
+[
+  {
+    "locale": "en-US",
+    "scenario": "text",
+    "projectId": "34ad5908-1d40-4a63-ad2b-7a0f1a7fa7a6",
+    "jobId": "2dbb9481-3f52-5a9a-8d44-eeaaba66b3eb",
+    "assetId": "a987e02e-df37-5aa7-b803-7d06c6c4df48",
+    "path": "/miga/v2/generations"
+  },
+  {
+    "locale": "en-US",
+    "scenario": "remote",
+    "projectId": "7420cf3a-5129-4880-b677-2a5e748aea99",
+    "jobId": "80923da2-4beb-50b6-8dca-3f5c7fda669f",
+    "assetId": "69bc6b7b-08b6-58c5-80b5-a38c5244b555",
+    "path": "/miga/v2/generations"
+  },
+  {
+    "locale": "en-US",
+    "scenario": "local",
+    "projectId": "9de39c49-036f-4570-a28c-4aa4bbf3ad36",
+    "jobId": "38f5af3a-b58d-5948-a93b-7c15d171ef66",
+    "assetId": "3d397974-8997-5bc5-b655-fc29e2fd9854",
+    "path": "/miga/v2/generations"
+  },
+  {
+    "locale": "zh-CN",
+    "scenario": "text",
+    "projectId": "777d59b5-195b-4efb-83bb-a08e39881b1d",
+    "jobId": "e1dd34f9-d1e0-55f2-9ac0-d1a90079288f",
+    "assetId": "526c325c-3b5e-59a2-b542-5f8c006b2109",
+    "path": "/miga/v2/generations"
+  },
+  {
+    "locale": "zh-CN",
+    "scenario": "remote",
+    "projectId": "7ce125a9-e407-4cc1-9b9d-ac1d85b43dde",
+    "jobId": "253eb835-0f44-5628-8313-46ec49e8fd99",
+    "assetId": "25f617be-ebdd-523f-99bb-d03f5340c412",
+    "path": "/miga/v2/generations"
+  },
+  {
+    "locale": "zh-CN",
+    "scenario": "local",
+    "projectId": "086399ef-81a3-4b9d-974a-04349645ae81",
+    "jobId": "7a21328b-7da1-5a8e-a714-ceb6a83bd647",
+    "assetId": "b02f58ce-3313-50cd-baee-ab03c4fefd63",
+    "path": "/miga/v2/generations"
+  }
+]
