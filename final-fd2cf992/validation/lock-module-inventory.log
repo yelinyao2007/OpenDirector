@@ -1,0 +1,5 @@
+tests/test_trace_job_queries.py media
+tests/test_wait_outcome.py agent-cli
+tests/test_creation_generation_service.py core
+{"core": 114, "agent-cli": 27, "media": 34}
+PASS:175 modules assigned exactly once

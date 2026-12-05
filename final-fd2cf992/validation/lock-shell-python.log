@@ -1,0 +1,199 @@
+........................................................................ [  1%]
+..............................sssssssssssssss........................... [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+............F........................................................... [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................ss.............. [ 43%]
+.............................sssssssssssssss............................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+.....................................................ss................. [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................sssssss......................................... [ 68%]
+.............................ssssssssssssssssss.s....................... [ 70%]
+.....sssssssssssssssssssssssssssssssssssssssssssssssssssssssss.......... [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+.............................................s....s..ss................. [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+____ test_background_turn_keeps_write_session_and_checks_revisions[expired] ____
+
+assistant = (<starlette.testclient.TestClient object at 0x77ebdcf9dc10>, '/api/creation/projects/2aa9ff82-8758-4bd2-8ca1-dc365818037a/assistant', [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77ebdd958770>
+browser_state = 'expired'
+
+    @pytest.mark.parametrize('browser_state', ['closed', 'expired', 'edited'])
+    def test_background_turn_keeps_write_session_and_checks_revisions(assistant, monkeypatch, browser_state):
+        client, path, _ = assistant
+        root = path.removesuffix('/assistant')
+        project_id = root.rsplit('/', 1)[1]
+        browser_session = client.headers['X-OpenDirector-Session']
+        spec_id = str(uuid4())
+        created = client.post(root + '/commands', json={
+            'type': 'generationSpec.create', 'projectId': project_id, 'commandId': str(uuid4()),
+            'payload': {'spec': {'id': spec_id, 'projectId': project_id, 'kind': 'text', 'purpose': 'draft'}},
+        }).json()
+        assert created['status'] == 'applied', created
+        monkeypatch.setattr(LocalProjects, 'LEASE_SECONDS', 1.5)
+        assert client.post(root + '/open').status_code == 200
+        release = threading.Event()
+        results = {}
+    
+        def update_prompt(prompt):
+            return {'type': 'generationSpec.setPrompt', 'payload': {'specId': spec_id, 'prompt': prompt},
+                    'expectedVersions': [{'objectType': 'generation_spec', 'id': spec_id, 'revision': 1}]}
+    
+        async def stream(self, run, gateway):
+            results['session'] = run.session
+            results['store'] = gateway.business.projects.local
+            yield {'type': 'delta', 'text': 'Waiting for generation'}
+            assert await asyncio.to_thread(release.wait, 10)
+            results['prompt'] = (await gateway.call('save', 'execute_command', update_prompt('Agent draft'))).value
+            results['asset'] = (await gateway.call('publish', 'execute_command', {
+                'type': 'asset.writeText', 'payload': {'name': 'Result.md', 'text': 'Agent result'},
+            })).value
+            yield {'type': 'delta', 'text': 'Finished'}
+    
+        # The fixture normally doubles AgentRuntimes.stream. Restore the shared
+        # gateway and double only the adapter's model output for this regression.
+        monkeypatch.setattr(agent.AgentRuntimes, 'stream', runtime_stream)
+        monkeypatch.setattr(NativeRuntime, 'stream', stream)
+        turn_id = str(uuid4())
+        disconnect_turn(client, path, turn_id)
+        try:
+            store = results['store']
+            run_session = results['session']
+            session_path = '/api/creation/sessions/'
+            if browser_state != 'expired':
+                assert client.delete(session_path + browser_session).status_code == 200
+            # Wait past the original lease, so the test needs server renewal.
+            time.sleep(store.LEASE_SECONDS + 0.05)
+            assert client.post(path + f'/turns/{turn_id}/stop').status_code == 409
+            if browser_state == 'closed':
+                rename = {'type': 'project.rename', 'projectId': project_id, 'commandId': str(uuid4()),
+                          'payload': {'name': 'Moved project'},
+                          'expectedVersions': [{'objectType': 'project', 'id': project_id, 'revision': 1}]}
+                assert client.post(root + '/commands', json=rename).status_code == 409
+            if browser_state == 'edited':
+                other_window = {'X-OpenDirector-Session': str(uuid4())}
+                assert client.post(root + '/open', headers=other_window).status_code == 200
+                receipt = client.post(root + '/commands', headers=other_window, json={
+                    **update_prompt('User draft'), 'projectId': project_id, 'commandId': str(uuid4()),
+                }).json()
+                assert receipt['status'] == 'applied', receipt
+        finally:
+            release.set()
+    
+        response = client.get(path + f'/turns/{turn_id}/events')
+        if response.status_code == 200:
+            assert frames(response)[-1]['error'] is None
+        else:
+            assert response.status_code == 404, response.text
+        assert client.get(path).json()['messages'][-1]['status'] == 'complete'
+        snapshot = client.get(root).json()
+        spec = next(spec for spec in snapshot['generationSpecs'] if spec['id'] == spec_id)
+>       assert results['asset'].get('status') == 'applied', results['asset']
+E       AssertionError: {'error': '工程已关闭或会话已过期，请重新打开后保存。', 'code': 'session_expired'}
+E       assert None == 'applied'
+E        +  where None = <built-in method get of dict object at 0x77ebdddd3840>('status')
+E        +    where <built-in method get of dict object at 0x77ebdddd3840> = {'error': '工程已关闭或会话已过期，请重新打开后保存。', 'code': 'session_expired'}.get
+
+tests/test_assistant_conversations.py:948: AssertionError
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [5] tests/test_agent_visual_gate.py:230: run with the five pinned Harness CLIs installed
+SKIPPED [2] tests/test_agent_visual_gate.py:308: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [8] tests/test_agent_visual_gate.py:411: Opt in by naming this runtime in OPENDIRECTOR_VISUAL_GATE
+SKIPPED [1] tests/test_deepseek_engine.py:24: requires installed dsh CLI
+SKIPPED [1] tests/test_deepseek_engine.py:160: requires the native Windows ACL SDK
+SKIPPED [12] tests/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/test_jiuwenswarm_engine.py:19: requires installed JiuwenSwarm Process CLI
+SKIPPED [1] tests/test_jiuwenswarm_media.py:83: requires installed JiuwenSwarm and FFmpeg
+SKIPPED [2] tests/test_native_runtime.py:474: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/test_native_runtime.py:551: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [2] tests/test_native_runtime.py:642: Set OPENDIRECTOR_REAL_WINDOWS_PIPELINE=1 to qualify OpenCode on Windows PowerShell 5.1
+SKIPPED [1] tests/test_native_runtime.py:816: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [1] tests/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_windows_git_control_pipe.py:45: Windows desktop control pipe
+SKIPPED [1] tests/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:90: Windows process tree test
+FAILED tests/test_assistant_conversations.py::test_background_turn_keeps_write_session_and_checks_revisions[expired]
+1 failed, 3856 passed, 121 skipped, 1 warning in 1548.76s (0:25:48)
