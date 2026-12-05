@@ -1,0 +1,13 @@
+Processing /tmp/pr685-lock-package
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: opendirector
+  Building wheel for opendirector (pyproject.toml): started
+  Building wheel for opendirector (pyproject.toml): finished with status 'done'
+  Created wheel for opendirector: filename=opendirector-0.1.7-py3-none-linux_x86_64.whl size=99031925 sha256=950c02fea532f9e991aa6166873168100bee1089cf44d57476fc5d4cc16e3446
+  Stored in directory: /home/yyl/.cache/pip/wheels/69/81/96/65e183c2b87380050d25217a9e99bad7508cd529aed80030d7
+Successfully built opendirector

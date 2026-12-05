@@ -1,0 +1,294 @@
+{
+  "format": "opendirector-project",
+  "formatVersion": 2,
+  "project": {
+    "id": "650a6ac6-30f8-4e27-bc25-646285db5751",
+    "revision": 1,
+    "name": "MAGI-2 text zh-CN 650a6ac6"
+  },
+  "assets": [
+    {
+      "id": "d80c58c2-d5cd-59e5-b27a-7b57617a238f",
+      "projectId": "650a6ac6-30f8-4e27-bc25-646285db5751",
+      "revision": 1,
+      "kind": "video",
+      "name": "A slow camera push through a forest.mp4",
+      "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+      "path": "assets/d80c58c2-d5cd-59e5-b27a-7b57617a238f",
+      "metadata": {
+        "mimeType": "video/mp4",
+        "size": 118349,
+        "width": 320,
+        "height": 180,
+        "durationSeconds": 4.0,
+        "frameRate": 24.0,
+        "hasAudio": false,
+        "sampleRate": null,
+        "channels": null,
+        "videoCodec": "h264",
+        "audioCodecs": []
+      },
+      "provenance": {
+        "source": "generated",
+        "jobId": "b4c57b90-c685-5f70-bae8-6d1c70ec0557",
+        "toolTaskId": null,
+        "sourceItemId": null,
+        "editorDocumentId": null,
+        "editorRevision": null,
+        "sources": [],
+        "inputFingerprint": "ffd8e8ddb03d9cf98ce904eef7e01bf95983f0d9bb0833ec9733a7dfecc814cf",
+        "agentRunId": null,
+        "agentRuntime": null,
+        "modelSnapshot": null,
+        "prompt": null,
+        "importedFrom": null
+      }
+    }
+  ],
+  "generationSpecs": [
+    {
+      "id": "01fe0079-3aad-45d4-870c-3e7e020ccfff",
+      "projectId": "650a6ac6-30f8-4e27-bc25-646285db5751",
+      "revision": 3,
+      "purpose": "generation",
+      "modelConfigId": "1edef73e-4e38-4edd-895a-9404dc5ce926",
+      "prompt": "A slow camera push through a forest",
+      "promptContent": null,
+      "currentResultId": "abf7de6a-b734-59a4-ab89-17ec84396534",
+      "kind": "video",
+      "parameters": {
+        "generateAudio": false,
+        "videoMode": "reference",
+        "durationSeconds": 4.0,
+        "aspectRatio": "16:9",
+        "resolution": "1080P"
+      }
+    }
+  ],
+  "references": [],
+  "canvasItems": [
+    {
+      "id": "67e2a817-d6de-4ef8-841d-2e72d3551933",
+      "projectId": "650a6ac6-30f8-4e27-bc25-646285db5751",
+      "revision": 1,
+      "kind": "video",
+      "title": "",
+      "position": {
+        "x": 450.0,
+        "y": 80.0
+      },
+      "width": 352.0,
+      "height": 198.0,
+      "zIndex": 0,
+      "locked": false,
+      "visible": true,
+      "parentId": null,
+      "tags": [],
+      "binding": {
+        "role": "generation",
+        "objectRef": {
+          "objectType": "generation_spec",
+          "id": "01fe0079-3aad-45d4-870c-3e7e020ccfff"
+        },
+        "materialOverride": null
+      },
+      "editors": []
+    }
+  ],
+  "editorDocuments": [],
+  "jobs": [
+    {
+      "id": "b4c57b90-c685-5f70-bae8-6d1c70ec0557",
+      "projectId": "650a6ac6-30f8-4e27-bc25-646285db5751",
+      "revision": 7,
+      "schemaVersion": 1,
+      "createdAt": "2026-12-05T13:07:08.523653Z",
+      "inputSnapshot": {
+        "spec": {
+          "id": "01fe0079-3aad-45d4-870c-3e7e020ccfff",
+          "projectId": "650a6ac6-30f8-4e27-bc25-646285db5751",
+          "revision": 2,
+          "purpose": "generation",
+          "modelConfigId": "1edef73e-4e38-4edd-895a-9404dc5ce926",
+          "prompt": "A slow camera push through a forest",
+          "promptContent": null,
+          "currentResultId": null,
+          "kind": "video",
+          "parameters": {
+            "generateAudio": false,
+            "videoMode": "first_frame",
+            "durationSeconds": 4.0,
+            "aspectRatio": "16:9",
+            "resolution": "1080P"
+          }
+        },
+        "model": {
+          "modelConfigId": "1edef73e-4e38-4edd-895a-9404dc5ce926",
+          "kind": "video",
+          "modelId": "magi-2",
+          "url": "https://api.openai-next.com",
+          "protocol": "opendev_magi",
+          "connectionType": "api",
+          "proxyMode": "direct",
+          "videoAdapter": "auto",
+          "inputRules": {
+            "profile": "opendev-magi-2",
+            "maxPromptCharacters": 15000,
+            "allowedKinds": [
+              "text",
+              "image"
+            ],
+            "maxImages": 10,
+            "maxVideos": 0,
+            "maxAudios": 0,
+            "imageBytes": 30000000,
+            "videoBytes": 52428800,
+            "requestBytes": 410000000,
+            "videoModes": [
+              "first_frame",
+              "reference"
+            ],
+            "imageOutputs": [],
+            "outputResolutions": [
+              "1080P"
+            ],
+            "referenceImageResolutions": null,
+            "videoCapabilities": {
+              "outputs": [
+                {
+                  "resolution": "1080P",
+                  "durations": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30
+                  ],
+                  "width": null,
+                  "height": null
+                }
+              ],
+              "defaultResolution": "1080P",
+              "defaultDuration": 5,
+              "dimensionStep": 2
+            },
+            "aspectRatios": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "frameRoles": [],
+            "generateAudioOptions": [
+              true,
+              false
+            ]
+          }
+        },
+        "references": []
+      },
+      "inputFingerprint": "ffd8e8ddb03d9cf98ce904eef7e01bf95983f0d9bb0833ec9733a7dfecc814cf",
+      "execution": {
+        "kind": "video",
+        "durationSeconds": 4.0,
+        "size": null,
+        "resolution": "1080P",
+        "fps": null,
+        "numFrames": null,
+        "numInferenceSteps": null,
+        "guidanceScale": null,
+        "seed": null,
+        "watermark": null,
+        "generateAudio": false
+      },
+      "status": "succeeded",
+      "phase": "complete",
+      "externalTaskId": "754a0c5f-508a-4f45-b489-13870f13e1fe",
+      "asset": {
+        "assetId": "d80c58c2-d5cd-59e5-b27a-7b57617a238f",
+        "revision": 1,
+        "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+        "kind": "video"
+      },
+      "errorDetails": null,
+      "recovery": "done",
+      "resumeAllowed": false,
+      "cancelRequested": false,
+      "remoteCancellation": "not_requested",
+      "originItemId": "67e2a817-d6de-4ef8-841d-2e72d3551933",
+      "previousJobId": null,
+      "technicalCheck": {
+        "status": "passed",
+        "facts": {
+          "kind": "video",
+          "type": "video/mp4",
+          "size": 118349,
+          "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+          "width": 320,
+          "height": 180,
+          "durationMs": 4000,
+          "frameRate": 24.0,
+          "hasAudio": false
+        },
+        "message": "文件已通过格式和可读取性检查；创意效果、人物一致性及内容质量仍需人工确认。",
+        "humanReviewRequired": true
+      },
+      "adoptionPolicy": "if_current",
+      "batchId": null,
+      "showAdditionalResult": false,
+      "adoptionResultId": null,
+      "adoptionMaterial": null,
+      "adopted": true,
+      "adapterParameters": {
+        "duration": 4,
+        "resolution": "1080P",
+        "ratio": "16:9",
+        "generate_audio": false,
+        "referenceMediaUrls": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "abf7de6a-b734-59a4-ab89-17ec84396534",
+      "projectId": "650a6ac6-30f8-4e27-bc25-646285db5751",
+      "revision": 1,
+      "specId": "01fe0079-3aad-45d4-870c-3e7e020ccfff",
+      "jobId": "b4c57b90-c685-5f70-bae8-6d1c70ec0557",
+      "asset": {
+        "assetId": "d80c58c2-d5cd-59e5-b27a-7b57617a238f",
+        "revision": 1,
+        "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+        "kind": "video"
+      },
+      "inputFingerprint": "ffd8e8ddb03d9cf98ce904eef7e01bf95983f0d9bb0833ec9733a7dfecc814cf",
+      "role": "primary"
+    }
+  ],
+  "eventCursor": 10,
+  "undoClearedThrough": 0
+}
