@@ -29,3 +29,9 @@ ffprobe -v error -show_entries format=duration,size:stream=index,codec_name,code
 ffmpeg -v error -i video-8.mp4 -f null -
 ffmpeg -hide_banner -i video-8.mp4 -af volumedetect -vn -f null -
 ```
+
+## Same-run local record summary / 同次实测本地记录摘要
+
+[Sanitized correlation summary](provenance-summary.json) links the published video SHA-256 to a succeeded MAGI-2 application job, two input-image hashes, the accepted input fingerprint, requested 1080P/audio settings, adoption, and seven checkpoint hashes. These are selected local application facts independently checked against the original files; the original prompt, images and raw records remain private. This summary is not an original provider receipt. Exact generating application SHA/dirty-tree state and the same-job NextLabs completion receipt remain unavailable. It does not complete the real-service provenance chain.
+
+[脱敏关联摘要](provenance-summary.json) 将已公开视频的 SHA-256 与本地成功的 MAGI-2 任务、两张输入图哈希、接受的输入指纹、1080P/音频请求参数、结果采纳和七个检查点哈希对应。已对照本地原文件检查；原始提示词、图片和原始记录仍未公开。摘要不是服务商原始回执；实测运行代码 SHA/未提交状态及同次 NextLabs 上传确认仍缺失，不能据此声称完整的真实服务来源链已经成立。

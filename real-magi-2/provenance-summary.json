@@ -1,0 +1,93 @@
+{
+  "evidenceKind": "Sanitized local application-record summary; not an original or signed provider receipt",
+  "jobId": "f8118502-6fd1-54f1-99f3-f5156d8c79cc",
+  "providerTaskId": "task_i1Yd8l6JwAFvx4ZRSjNYH1F3L22MHfuc",
+  "createdAt": "2026-12-05T04:52:13.813151Z",
+  "model": "magi-2",
+  "protocol": "opendev_magi",
+  "status": "succeeded",
+  "adopted": true,
+  "execution": {
+    "durationSeconds": 5.0,
+    "resolution": "1080P",
+    "generateAudio": true
+  },
+  "inputFingerprint": "1ffbb270baeaf23371f6f1a6a518973ac3a54cc32f224bf13a8b0777f3e7d671",
+  "inputImageHashes": [
+    {
+      "sha256": "51fac63fc4ab79221a8cdbe00ddc244dc3f57cdc3b2f7c12615a8b718e8147e7",
+      "bytes": 1877779
+    },
+    {
+      "sha256": "eb8eb36404eb06dc507c2b94092349073d40b647fd8ac3cf7e700c73e3f987f7",
+      "bytes": 2128546
+    }
+  ],
+  "outputSha256": "74387d655bcd5e6374c1a8525c6dc6d1aed98b7e25be5e63048bc75c9eb0a9b0",
+  "sourceRecordSha256": "9517c500f8040c477e2763d262ea1ecf0447c03135f848ca2ef6558694102112",
+  "checkpointSummary": [
+    {
+      "recordSha256": "7a3d5c7b0e892ba5e34c385afe4bea64f7992fc35ecf927d7d51a3424e8dfcfa",
+      "jobRevision": 1,
+      "status": "queued",
+      "phase": "queued",
+      "receiptStatus": "accepted"
+    },
+    {
+      "recordSha256": "fa77a030c42f95df34583ac1a852dae419eda56b7cc5498563642afceedb0138",
+      "jobRevision": 2,
+      "status": "running",
+      "phase": "queued",
+      "receiptStatus": "applied"
+    },
+    {
+      "recordSha256": "1639d4e445e505348fed7ffc2f3d9197b86b3230caf6f7d1ba3164369ce081ad",
+      "jobRevision": 3,
+      "status": "running",
+      "phase": "submit",
+      "receiptStatus": "applied"
+    },
+    {
+      "recordSha256": "a0040de4af5ae9a4c4d1e249cabddaf45b9025cbf8792db01d2761b1da66c988",
+      "jobRevision": 4,
+      "status": "running",
+      "phase": "poll",
+      "receiptStatus": "applied"
+    },
+    {
+      "recordSha256": "9029c827166de9494309d41b211b1412b4a3f3186abba63b4783aac862ab44fd",
+      "jobRevision": 5,
+      "status": "running",
+      "phase": "download",
+      "receiptStatus": "applied"
+    },
+    {
+      "recordSha256": "a6f169e4b1841a885383b6f28a6037f0d9ca4fd317dde0642e6ae02859b1209b",
+      "jobRevision": 6,
+      "status": "running",
+      "phase": "save",
+      "receiptStatus": "applied"
+    },
+    {
+      "recordSha256": "9517c500f8040c477e2763d262ea1ecf0447c03135f848ca2ef6558694102112",
+      "jobRevision": 7,
+      "status": "succeeded",
+      "phase": "complete",
+      "receiptStatus": "applied"
+    }
+  ],
+  "applicationSource": {
+    "exactGeneratingSha": null,
+    "reason": "The job records do not store application revision or dirty-tree state. Local reflog placed HEAD at55d699f21d4a011a740b4b2f13e9b42984aac701 at the job timestamp, but does not identify running code or uncommitted changes. Current/final PR SHA is not attributed to this run."
+  },
+  "uploadReceipt": {
+    "available": false,
+    "reason": "The successful task recovery directory is absent. GenerationResults.clear removes submission.json after durable success. Two surviving caches belong to different tasks and are not evidence for this job."
+  },
+  "nativeAudio": {
+    "requestGenerateAudio": true,
+    "outputHasAudio": true,
+    "limitation": "The project links requested MAGI-2 audio to this exact output. No independent signed provider response or audio-quality evaluation is available."
+  },
+  "omitted": "Original creative images, prompt, raw project/job records, project names, credentials and remote URLs are not published."
+}
