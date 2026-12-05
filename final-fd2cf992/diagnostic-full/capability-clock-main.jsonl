@@ -1,0 +1,1 @@
+{"node": "tests/test_request_capability_acceptance.py::test_minimax_fixed_response_format_is_checked_before_acceptance[False-http]", "observed": 1796479511.199746, "checked": 1796479493.0313005, "reason": "observation_time_invalid", "retained_document": false}

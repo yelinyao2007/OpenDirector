@@ -1,0 +1,33 @@
+{
+  "head": "fd2cf9923209b0dc4e34c81a09a4856521463532",
+  "base": "3d5a6e76953c8d153d2fe5110af39c3a93bc2c76",
+  "clockShifts": 345,
+  "shiftRangeSeconds": [
+    -18.183119533234276,
+    18.18312542502099
+  ],
+  "failingCaseObservations": [
+    {
+      "kind": "start",
+      "node": "tests/test_request_capability_acceptance.py::test_minimax_fixed_response_format_is_checked_before_acceptance[False-http]",
+      "wall": 1796479098.1455853,
+      "mono": 54185.646047736
+    },
+    {
+      "kind": "clock_shift",
+      "node": "tests/test_request_capability_acceptance.py::test_minimax_fixed_response_format_is_checked_before_acceptance[False-http]",
+      "wall": 1796479080.4347296,
+      "mono": 54186.103637729,
+      "shift": -18.168445443130622
+    }
+  ],
+  "counts": {
+    "passed": 3856,
+    "skipped": 121,
+    "failed": 1
+  },
+  "protectedRepresentatives": {
+    "passed": 151,
+    "failed": 1
+  }
+}

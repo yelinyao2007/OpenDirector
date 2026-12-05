@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_minimax_fixed_response_format_is_checked_before_acceptance[False-http] __
+tests/test_request_capability_acceptance.py:236: in test_minimax_fixed_response_format_is_checked_before_acceptance
+    assert receipt['status'] == 'rejected', receipt
+E   AssertionError: {'commandId': '00b27004-c1da-49fb-839d-d28027e48391', 'projectId': '7841f3bc-e120-4926-90aa-776843599b0f', 'inputFingerprint': 'a04a2a876638f5cbf99aacdbde543b33b888bc660d25746f28afe45141c4dfb1', 'status': 'accepted', ...}
+E   assert 'accepted' == 'rejected'
+E     
+E     - rejected
+E     + accepted
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:147 model.error {"project_id": "7841f3bc-e120-4926-90aa-776843599b0f", "job_id": "0452656a-3ab9-5ded-9076-a02d161839ac", "stage": "submit", "error_type": "ProviderError", "status": 500, "request_id": null, "provider_code": null}
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_request_capability_acceptance.py::test_minimax_fixed_response_format_is_checked_before_acceptance[False-http]
+1 failed, 1 warning in 2.37s
