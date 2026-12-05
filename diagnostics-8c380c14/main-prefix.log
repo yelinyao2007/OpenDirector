@@ -1,0 +1,50 @@
+..................................................F..................... [ 15%]
+.........................sssssssssssssss................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 63%]
+.......F................................................................ [ 79%]
+........................................................................ [ 95%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_one_turn_records_every_job_it_accepted_and_nothing_else _________
+tests/test_agent_job_lineage.py:153: in test_one_turn_records_every_job_it_accepted_and_nothing_else
+    ui = await runner.execute(parse_command(dict(commandId=uuid4(), projectId=pid, type='generation.submit',
+packages/core/src/opendirector/application/creation_generation.py:512: in execute
+    return await asyncio.shield(continuation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_generation.py:504: in finish
+    await self.recover(str(command.projectId), str(job_id))
+packages/core/src/opendirector/application/creation_generation.py:703: in recover
+    pinned = str(self.directory(project_id))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/application/creation_generation.py:120: in directory
+    return self.projects._find(db, project_id)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/creation_catalog.py:126: in _find
+    with self._publication_lock(project_id).acquire(timeout=0):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-main700-wheel-env/lib/python3.12/site-packages/filelock/_api.py:1059: in acquire
+    self._poll_until_acquired(
+../pr685-main700-wheel-env/lib/python3.12/site-packages/filelock/_api.py:1231: in _poll_until_acquired
+    raise Timeout(lock_filename)
+E   filelock._error.Timeout: The file lock '/tmp/pytest-of-yyl/pytest-36/test_one_turn_records_every_jo0/.opendirector/creation-publication-locks/63dd5f44-bb04-4b1e-994d-6d889c70434c.lock' could not be acquired.
+____ test_background_turn_keeps_write_session_and_checks_revisions[expired] ____
+tests/test_assistant_conversations.py:948: in test_background_turn_keeps_write_session_and_checks_revisions
+    assert results['asset'].get('status') == 'applied', results['asset']
+E   AssertionError: {'error': '工程已关闭或会话已过期，请重新打开后保存。', 'code': 'session_expired'}
+E   assert None == 'applied'
+E    +  where None = <built-in method get of dict object at 0x7c5c3bcf1480>('status')
+E    +    where <built-in method get of dict object at 0x7c5c3bcf1480> = {'error': '工程已关闭或会话已过期，请重新打开后保存。', 'code': 'session_expired'}.get
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [5] tests/test_agent_visual_gate.py:230: run with the five pinned Harness CLIs installed
+SKIPPED [2] tests/test_agent_visual_gate.py:308: Set OPENDIRECTOR_REAL_CLI=1 to run the bundled CLI integration
+SKIPPED [8] tests/test_agent_visual_gate.py:411: Opt in by naming this runtime in OPENDIRECTOR_VISUAL_GATE
+FAILED tests/test_agent_job_lineage.py::test_one_turn_records_every_job_it_accepted_and_nothing_else
+FAILED tests/test_assistant_conversations.py::test_background_turn_keeps_write_session_and_checks_revisions[expired]
+2 failed, 435 passed, 15 skipped, 1 warning in 155.66s (0:02:35)

@@ -1,0 +1,43 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects _
+tests/test_assistant_conversations.py:180: in test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects
+    assert agent_lease()[1] > initial[1], 'the source project lease must renew while the browser is away'
+E   AssertionError: the source project lease must renew while the browser is away
+E   assert 1796473146.822718 > 1796473164.4988196
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused] _
+tests/test_capability_acceptance.py:304: in test_accepted_generation_keeps_original_remote_work_after_capability_change
+    asyncio.run(run())
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+../pr685_clock_replay.py:23: in deny
+    return original(availability, config, declaration, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:223: in deny_new_work
+    assert availability.decision(private, request)['status'] == 'unavailable'
+E   AssertionError: assert 'available' == 'unavailable'
+E     
+E     - unavailable
+E     ? --
+E     + available
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "02935bd3-18c1-4af0-95c3-53cf368fb424", "job_id": "a14be945-a333-5c95-9ecf-4fa255b73b1f", "stage": "download", "error_type": "TimeoutException"}
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_assistant_conversations.py::test_timeline_edit_finishes_in_its_original_conversation_after_switching_projects
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused]
+2 failed, 1 warning in 2.73s
