@@ -1,0 +1,1 @@
+All staged tracked blobs match the isolated tested tree; connect.ps1 differs only by checkout line-ending normalization. Submodules excluded.

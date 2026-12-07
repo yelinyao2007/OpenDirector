@@ -1,0 +1,411 @@
+{
+  "format": "opendirector-project",
+  "formatVersion": 2,
+  "project": {
+    "id": "34f35e66-ea6c-4159-a342-67228ad47d68",
+    "revision": 1,
+    "name": "MAGI-2 local en-US 34f35e66"
+  },
+  "assets": [
+    {
+      "id": "c0301e34-a8ac-5618-a71b-617982053090",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 1,
+      "kind": "image",
+      "name": "0-image.png",
+      "fingerprint": "sha256:534711b54f595a18243c7e6a57446e3b3e763d587443d034bf125d669de853ec",
+      "path": "assets/c0301e34-a8ac-5618-a71b-617982053090",
+      "metadata": {
+        "mimeType": "image/png",
+        "size": 609,
+        "width": 320,
+        "height": 180,
+        "durationSeconds": null,
+        "frameRate": null,
+        "hasAudio": null,
+        "sampleRate": null,
+        "channels": null
+      },
+      "provenance": {
+        "source": "upload",
+        "jobId": null,
+        "toolTaskId": null,
+        "sourceItemId": null,
+        "editorDocumentId": null,
+        "editorRevision": null,
+        "sources": [],
+        "inputFingerprint": null,
+        "agentRunId": null,
+        "agentRuntime": null,
+        "modelSnapshot": null,
+        "prompt": null,
+        "importedFrom": null
+      }
+    },
+    {
+      "id": "f58f256a-ec4b-5349-a3b2-e0e0c0ff5fda",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 1,
+      "kind": "video",
+      "name": "Animate the local image.mp4",
+      "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+      "path": "assets/f58f256a-ec4b-5349-a3b2-e0e0c0ff5fda",
+      "metadata": {
+        "mimeType": "video/mp4",
+        "size": 118349,
+        "width": 320,
+        "height": 180,
+        "durationSeconds": 4.0,
+        "frameRate": 24.0,
+        "hasAudio": false,
+        "sampleRate": null,
+        "channels": null,
+        "videoCodec": "h264",
+        "audioCodecs": []
+      },
+      "provenance": {
+        "source": "generated",
+        "jobId": "48942b5a-75f2-56f1-8c11-284eb01cba37",
+        "toolTaskId": null,
+        "sourceItemId": null,
+        "editorDocumentId": null,
+        "editorRevision": null,
+        "sources": [
+          {
+            "assetId": "c0301e34-a8ac-5618-a71b-617982053090",
+            "revision": 1,
+            "fingerprint": "sha256:534711b54f595a18243c7e6a57446e3b3e763d587443d034bf125d669de853ec",
+            "kind": "image"
+          }
+        ],
+        "inputFingerprint": "9e3ef24aa4e14ccd9e2b5dc12b392717bb668b79dddd4c6104ec1df7a68bfbd8",
+        "agentRunId": null,
+        "agentRuntime": null,
+        "modelSnapshot": null,
+        "prompt": null,
+        "importedFrom": null
+      }
+    }
+  ],
+  "generationSpecs": [
+    {
+      "id": "82c185c5-5ba8-47a1-bc43-553c9119a753",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 3,
+      "purpose": "generation",
+      "modelConfigId": "436f32c5-8cb0-4505-be25-0804b0ad21fa",
+      "prompt": "Animate the local image",
+      "promptContent": null,
+      "currentResultId": "5d586c28-fe85-5bc5-a059-0f74d7507546",
+      "kind": "video",
+      "parameters": {
+        "generateAudio": false,
+        "videoMode": "reference",
+        "durationSeconds": 4.0,
+        "aspectRatio": "16:9",
+        "resolution": "1080P"
+      }
+    }
+  ],
+  "references": [
+    {
+      "id": "76a8f005-f662-442a-83d4-c903299220ce",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 1,
+      "targetSpecId": "82c185c5-5ba8-47a1-bc43-553c9119a753",
+      "role": "reference",
+      "order": 0,
+      "active": true,
+      "binding": "follow_current",
+      "source": {
+        "objectType": "canvas_item",
+        "id": "2cc262ae-8939-43e6-a1e5-184e53705796"
+      }
+    }
+  ],
+  "canvasItems": [
+    {
+      "id": "2cc262ae-8939-43e6-a1e5-184e53705796",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 1,
+      "kind": "image",
+      "title": "0-image.png",
+      "position": {
+        "x": 357.3359375,
+        "y": 206.0
+      },
+      "width": 300.0,
+      "height": 169.0,
+      "zIndex": 0,
+      "locked": false,
+      "visible": true,
+      "parentId": null,
+      "tags": [],
+      "binding": {
+        "role": "material",
+        "objectRef": {
+          "assetId": "c0301e34-a8ac-5618-a71b-617982053090",
+          "revision": 1,
+          "fingerprint": "sha256:534711b54f595a18243c7e6a57446e3b3e763d587443d034bf125d669de853ec",
+          "kind": "image"
+        }
+      },
+      "editors": []
+    },
+    {
+      "id": "d3c544fe-bc3d-4b77-aeee-c2d2792314ed",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 1,
+      "kind": "video",
+      "title": "",
+      "position": {
+        "x": 450.0,
+        "y": 80.0
+      },
+      "width": 352.0,
+      "height": 198.0,
+      "zIndex": 0,
+      "locked": false,
+      "visible": true,
+      "parentId": null,
+      "tags": [],
+      "binding": {
+        "role": "generation",
+        "objectRef": {
+          "objectType": "generation_spec",
+          "id": "82c185c5-5ba8-47a1-bc43-553c9119a753"
+        },
+        "materialOverride": null
+      },
+      "editors": []
+    }
+  ],
+  "editorDocuments": [],
+  "jobs": [
+    {
+      "id": "48942b5a-75f2-56f1-8c11-284eb01cba37",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 7,
+      "schemaVersion": 1,
+      "createdAt": "2026-12-07T14:36:07.785441Z",
+      "inputSnapshot": {
+        "spec": {
+          "id": "82c185c5-5ba8-47a1-bc43-553c9119a753",
+          "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+          "revision": 2,
+          "purpose": "generation",
+          "modelConfigId": "436f32c5-8cb0-4505-be25-0804b0ad21fa",
+          "prompt": "Animate the local image",
+          "promptContent": null,
+          "currentResultId": null,
+          "kind": "video",
+          "parameters": {
+            "generateAudio": false,
+            "videoMode": "reference",
+            "durationSeconds": 4.0,
+            "aspectRatio": "16:9",
+            "resolution": "1080P"
+          }
+        },
+        "model": {
+          "modelConfigId": "436f32c5-8cb0-4505-be25-0804b0ad21fa",
+          "kind": "video",
+          "modelId": "magi-2",
+          "url": "https://api.openai-next.com",
+          "protocol": "opendev_magi",
+          "connectionType": "api",
+          "proxyMode": "direct",
+          "videoAdapter": "auto",
+          "inputRules": {
+            "profile": "opendev-magi-2",
+            "maxPromptCharacters": 15000,
+            "allowedKinds": [
+              "text",
+              "image"
+            ],
+            "maxImages": 10,
+            "maxVideos": 0,
+            "maxAudios": 0,
+            "imageBytes": 30000000,
+            "videoBytes": 52428800,
+            "requestBytes": 410000000,
+            "videoModes": [
+              "first_frame",
+              "reference"
+            ],
+            "imageOutputs": [],
+            "outputResolutions": [
+              "1080P"
+            ],
+            "referenceImageResolutions": null,
+            "videoCapabilities": {
+              "outputs": [
+                {
+                  "resolution": "1080P",
+                  "durations": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19,
+                    20,
+                    21,
+                    22,
+                    23,
+                    24,
+                    25,
+                    26,
+                    27,
+                    28,
+                    29,
+                    30
+                  ],
+                  "width": null,
+                  "height": null
+                }
+              ],
+              "defaultResolution": "1080P",
+              "defaultDuration": 5,
+              "dimensionStep": 2
+            },
+            "aspectRatios": [
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "frameRoles": [],
+            "generateAudioOptions": [
+              true,
+              false
+            ]
+          }
+        },
+        "references": [
+          {
+            "referenceId": "76a8f005-f662-442a-83d4-c903299220ce",
+            "role": "reference",
+            "asset": {
+              "assetId": "c0301e34-a8ac-5618-a71b-617982053090",
+              "revision": 1,
+              "fingerprint": "sha256:534711b54f595a18243c7e6a57446e3b3e763d587443d034bf125d669de853ec",
+              "kind": "image"
+            },
+            "metadata": {
+              "mimeType": "image/png",
+              "size": 609,
+              "width": 320,
+              "height": 180,
+              "durationSeconds": null,
+              "frameRate": null,
+              "hasAudio": null,
+              "sampleRate": null,
+              "channels": null
+            },
+            "sourceVersion": {
+              "objectType": "canvas_item",
+              "id": "2cc262ae-8939-43e6-a1e5-184e53705796",
+              "revision": 1
+            },
+            "documentVersion": null,
+            "subjectRole": null,
+            "name": "0-image.png",
+            "sourceTitle": "0-image.png",
+            "transmission": "content"
+          }
+        ]
+      },
+      "inputFingerprint": "9e3ef24aa4e14ccd9e2b5dc12b392717bb668b79dddd4c6104ec1df7a68bfbd8",
+      "execution": {
+        "kind": "video",
+        "durationSeconds": 4.0,
+        "size": null,
+        "resolution": "1080P",
+        "fps": null,
+        "numFrames": null,
+        "numInferenceSteps": null,
+        "guidanceScale": null,
+        "seed": null,
+        "watermark": null,
+        "generateAudio": false
+      },
+      "status": "succeeded",
+      "phase": "complete",
+      "externalTaskId": "13ebe1e9-42b5-4638-a2fd-a0fe13ec7492",
+      "asset": {
+        "assetId": "f58f256a-ec4b-5349-a3b2-e0e0c0ff5fda",
+        "revision": 1,
+        "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+        "kind": "video"
+      },
+      "errorDetails": null,
+      "recovery": "done",
+      "resumeAllowed": false,
+      "cancelRequested": false,
+      "remoteCancellation": "not_requested",
+      "originItemId": "d3c544fe-bc3d-4b77-aeee-c2d2792314ed",
+      "previousJobId": null,
+      "technicalCheck": {
+        "status": "passed",
+        "facts": {
+          "kind": "video",
+          "type": "video/mp4",
+          "size": 118349,
+          "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+          "width": 320,
+          "height": 180,
+          "durationMs": 4000,
+          "frameRate": 24.0,
+          "hasAudio": false
+        },
+        "message": "文件已通过格式和可读取性检查；创意效果、人物一致性及内容质量仍需人工确认。",
+        "humanReviewRequired": true
+      },
+      "adoptionPolicy": "if_current",
+      "batchId": null,
+      "showAdditionalResult": false,
+      "adoptionResultId": null,
+      "adoptionMaterial": null,
+      "adopted": true,
+      "adapterParameters": {
+        "duration": 4,
+        "resolution": "1080P",
+        "ratio": "16:9",
+        "generate_audio": false,
+        "referenceMediaUrls": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "5d586c28-fe85-5bc5-a059-0f74d7507546",
+      "projectId": "34f35e66-ea6c-4159-a342-67228ad47d68",
+      "revision": 1,
+      "specId": "82c185c5-5ba8-47a1-bc43-553c9119a753",
+      "jobId": "48942b5a-75f2-56f1-8c11-284eb01cba37",
+      "asset": {
+        "assetId": "f58f256a-ec4b-5349-a3b2-e0e0c0ff5fda",
+        "revision": 1,
+        "fingerprint": "sha256:6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41",
+        "kind": "video"
+      },
+      "inputFingerprint": "9e3ef24aa4e14ccd9e2b5dc12b392717bb668b79dddd4c6104ec1df7a68bfbd8",
+      "role": "primary"
+    }
+  ],
+  "eventCursor": 12,
+  "undoClearedThrough": 0
+}

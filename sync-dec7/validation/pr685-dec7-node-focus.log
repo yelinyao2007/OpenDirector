@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: HTTP browser lane checks both required fixture flags
+ok 1 - HTTP browser lane checks both required fixture flags
+  ---
+  duration_ms: 273.942515
+  type: 'test'
+  ...
+# Subtest: browser proxy must reach the same isolated API as direct requests
+ok 2 - browser proxy must reach the same isolated API as direct requests
+  ---
+  duration_ms: 252.546203
+  type: 'test'
+  ...
+# Subtest: existing fixture lane keeps the generic provider
+ok 3 - existing fixture lane keeps the generic provider
+  ---
+  duration_ms: 164.752581
+  type: 'test'
+  ...
+# Subtest: a mistyped lane does not silently skip startup validation
+ok 4 - a mistyped lane does not silently skip startup validation
+  ---
+  duration_ms: 62.985317
+  type: 'test'
+  ...
+# Subtest: Python discovery supports PATH-only installs and preserves explicit and venv selection
+ok 5 - Python discovery supports PATH-only installs and preserves explicit and venv selection
+  ---
+  duration_ms: 172.340545
+  type: 'test'
+  ...
+# Subtest: source search path uses native separators and executable lookup retains a venv spelling
+ok 6 - source search path uses native separators and executable lookup retains a venv spelling
+  ---
+  duration_ms: 0.891027
+  type: 'test'
+  ...
+# Subtest: installed server env removes source imports, ambient Node PATH and agent credentials
+ok 7 - installed server env removes source imports, ambient Node PATH and agent credentials
+  ---
+  duration_ms: 18.151002
+  type: 'test'
+  ...
+# Subtest: owned native launch preserves spaced Unicode arguments and the real exit status
+ok 8 - owned native launch preserves spaced Unicode arguments and the real exit status
+  ---
+  duration_ms: 17.358685
+  type: 'test'
+  ...
+# Subtest: cleanup terminates the owned tree, keeps an unrelated owned sentinel, and is repeatable
+ok 9 - cleanup terminates the owned tree, keeps an unrelated owned sentinel, and is repeatable
+  ---
+  duration_ms: 82.402145
+  type: 'test'
+  ...
+# Subtest: cleanup owns descendants even after the launched root exits
+ok 10 - cleanup owns descendants even after the launched root exits
+  ---
+  duration_ms: 122.734337
+  type: 'test'
+  ...
+# Subtest: cleanup refuses foreign process objects and memory sampling rejects invalid PID lists
+ok 11 - cleanup refuses foreign process objects and memory sampling rejects invalid PID lists
+  ---
+  duration_ms: 4.617381
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 833.895753
