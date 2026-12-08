@@ -1,0 +1,56 @@
+[
+  {
+    "locale": "en-US",
+    "scenario": "text",
+    "projectId": "58d931d2-e838-41bf-b6b9-de5c475b431a",
+    "jobId": "ea6794a7-6d70-5255-9150-68ab7a462eeb",
+    "assetId": "68219dc8-02b0-54d5-b8d5-a49d33323f91",
+    "path": "/miga/v2/generations",
+    "sha256": "6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41"
+  },
+  {
+    "locale": "en-US",
+    "scenario": "remote",
+    "projectId": "34e6431e-7e4d-4493-b5c1-186612b06a9f",
+    "jobId": "55daa611-5d1a-5461-b6ab-102d539abcd6",
+    "assetId": "d6425a55-97ea-52c4-81c0-3526154ffe1c",
+    "path": "/miga/v2/generations",
+    "sha256": "6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41"
+  },
+  {
+    "locale": "en-US",
+    "scenario": "local",
+    "projectId": "1ef1c57b-51a5-4240-977d-5b2d5f1854e3",
+    "jobId": "603460fa-c72a-5ca2-9717-02d90c534b39",
+    "assetId": "c6dd62be-457e-50c6-9985-0209e456717e",
+    "path": "/miga/v2/generations",
+    "sha256": "6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41"
+  },
+  {
+    "locale": "zh-CN",
+    "scenario": "text",
+    "projectId": "0fc2cefb-f492-495a-afc6-c59ccec2313c",
+    "jobId": "95f89aaf-4c32-5ac3-8ffa-42fdf4c9fb23",
+    "assetId": "6de6c5f4-e2ff-5dec-b8b1-888fd652e963",
+    "path": "/miga/v2/generations",
+    "sha256": "6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41"
+  },
+  {
+    "locale": "zh-CN",
+    "scenario": "remote",
+    "projectId": "4b92217a-59c7-49db-be2b-6d17b014a2af",
+    "jobId": "beead3e9-ba8b-53fc-b411-cf1640cf0940",
+    "assetId": "7163cf7c-850e-5d2b-9282-cbfce48e4a7f",
+    "path": "/miga/v2/generations",
+    "sha256": "6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41"
+  },
+  {
+    "locale": "zh-CN",
+    "scenario": "local",
+    "projectId": "fddb310c-8596-4b20-b878-1e11086a8e6b",
+    "jobId": "d1d2716a-46a0-50f0-85df-01be42db830e",
+    "assetId": "54436cd3-eb0e-50b7-badc-f3448cd6f501",
+    "path": "/miga/v2/generations",
+    "sha256": "6dc9f2862aeba6ed6428f5549f469c473c6ebfec7cc77c776f1e3ad047bc0c41"
+  }
+]

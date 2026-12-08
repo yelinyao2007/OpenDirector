@@ -1,0 +1,173 @@
+F
+=================================== FAILURES ===================================
+________ test_four_categories_survive_restart_without_exposing_secrets _________
+
+api = (<starlette.testclient.TestClient object at 0x765988e77fb0>, <opendirector.infrastructure.local_projects.LocalProjects object at 0x765988e77fe0>)
+
+    def test_four_categories_survive_restart_without_exposing_secrets(api):
+        client, store = api
+        configs = []
+        for kind in ("agent", "image", "video", "audio", "agent"):
+>           response = client.post("/api/model-configs", json=payload(kind))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_model_configs.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pr685-ci-deps/httpx/_client.py:1144: in post
+    return self.request(
+../pr685-ci-deps/starlette/testclient.py:457: in request
+    return super().request(
+../pr685-ci-deps/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/httpx/_client.py:914: in send
+    response = self._send_handling_auth(
+../pr685-ci-deps/httpx/_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+../pr685-ci-deps/httpx/_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/httpx/_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/starlette/testclient.py:354: in handle_request
+    raise exc
+../pr685-ci-deps/starlette/testclient.py:351: in handle_request
+    portal.call(self.app, scope, receive, send)
+../pr685-ci-deps/anyio/from_thread.py:340: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../pr685-ci-deps/anyio/from_thread.py:265: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/fastapi/applications.py:1216: in __call__
+    await super().__call__(scope, receive, send)
+../pr685-ci-deps/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+../pr685-ci-deps/starlette/middleware/errors.py:186: in __call__
+    raise exc
+../pr685-ci-deps/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+../pr685-ci-deps/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+../pr685-ci-deps/starlette/middleware/base.py:203: in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+apps/api/src/opendirector_api/main.py:232: in local_requests
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/starlette/middleware/base.py:179: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+../pr685-ci-deps/starlette/middleware/base.py:149: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+../pr685-ci-deps/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../pr685-ci-deps/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../pr685-ci-deps/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../pr685-ci-deps/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+../pr685-ci-deps/starlette/routing.py:676: in __call__
+    await self.middleware_stack(scope, receive, send)
+../pr685-ci-deps/fastapi/routing.py:2791: in app
+    await route.handle(scope, receive, send)
+../pr685-ci-deps/fastapi/routing.py:1310: in handle
+    await super().handle(scope, receive, send)
+../pr685-ci-deps/starlette/routing.py:282: in handle
+    await self.app(scope, receive, send)
+../pr685-ci-deps/fastapi/routing.py:165: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../pr685-ci-deps/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../pr685-ci-deps/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../pr685-ci-deps/fastapi/routing.py:151: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+../pr685-ci-deps/fastapi/routing.py:727: in app
+    raw_response = await run_endpoint_function(
+../pr685-ci-deps/fastapi/routing.py:362: in run_endpoint_function
+    return await run_in_threadpool(
+../pr685-ci-deps/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../pr685-ci-deps/anyio/_backends/_asyncio.py:2706: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+../pr685-ci-deps/anyio/_backends/_asyncio.py:1100: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+../pr685-ci-deps/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+apps/api/src/opendirector_api/main.py:305: in create_model_config
+    return catalog.save(value.kind, value.url, value.modelId, value.apiKey.get_secret_value(), connection_type=value.connectionType, protocol=value.protocol, auth_mode=value.authMode, proxy_mode=value.proxyMode,
+packages/core/src/opendirector/application/model_catalog.py:58: in save
+    return self.configs.save(kind, url, model_id, api_key, config_id, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/model_configs.py:150: in save
+    models = self._read()
+             ^^^^^^^^^^^^
+packages/core/src/opendirector/infrastructure/model_configs.py:56: in _read
+    return self._read_path(path)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-yyl/pytest-1/test_four_categories_survive_r0/.opendirector/models.json')
+
+    @staticmethod
+    def _read_path(path: Path) -> list[dict]:
+        try:
+            value = read_json(path)
+            if value["version"] != 1 or not isinstance(value["models"], list):
+                raise ValueError()
+            services = value.get('services', {})
+            if not isinstance(services, dict) or any(not {'url', 'apiKey', 'connectionType', 'authMode'} <= set(service)
+                    or set(service) - {'url', 'apiKey', 'connectionType', 'authMode', 'capabilityAutoCheck', 'storage'} for service in services.values()):
+                raise ValueError()
+            for item in value['models']:
+                if 'providerId' in item:
+                    identifier(item['providerId'])
+                    item.update(services[item['providerId']])
+            seen = set()
+            for item in value["models"]:
+                if not {'id', 'kind', 'url', 'modelId', 'apiKey'} <= set(item) or set(item) - {'id', 'kind', 'url', 'modelId', 'apiKey', 'connectionType', 'protocol', 'authMode', 'proxyMode', 'videoAdapter', 'videoCapabilities', 'providerId', 'inputModalities', 'capabilityAutoCheck', 'storage', 'nextLabsToken'}:
+                    raise ValueError()
+                if 'capabilityAutoCheck' in item and type(item['capabilityAutoCheck']) is not bool:
+                    raise ValueError()
+                identifier(item["id"])
+                if 'storage' in item:
+                    storage_settings(item['storage'])
+                if item["id"] in seen or item["kind"] not in MODEL_KINDS:
+                    raise ValueError()
+                seen.add(item["id"])
+                fields = model_fields(item["url"], item["modelId"], item["apiKey"])
+                item.update(connection_fields(item['kind'], item.get('connectionType', 'api'), item.get('protocol'), item.get('authMode'), item.get('proxyMode')))
+                # Old /videos entries used the FastH3 request shape for every name.
+                # Pin that adapter while new configurations use explicit detection.
+                if 'videoAdapter' not in item:
+                    item['videoAdapter'] = ('minimax_h3' if item['modelId'].rsplit('/', 1)[-1].lower() == 'minimax-h3'
+                                            else 'fasth3') if item['kind'] == 'video' and item['protocol'] == 'vllm_omni' else 'auto'
+>               self._upload_token(item, None, item.get('nextLabsToken'))
+                ^^^^
+E               NameError: name 'self' is not defined
+
+packages/core/src/opendirector/infrastructure/model_configs.py:91: NameError
+=============================== warnings summary ===============================
+../pr685-ci-deps/fastapi/testclient.py:1
+  /tmp/pr685-ci-deps/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_model_configs.py::test_four_categories_survive_restart_without_exposing_secrets
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 1 warning in 1.07s
