@@ -1,0 +1,13 @@
+✔ acceptance report preserves exact identifiers and only its declared fields (2.576413ms)
+✔ acceptance report rejects malformed projectId instead of persisting it (10.928442ms)
+✔ acceptance report rejects malformed jobId instead of persisting it (1.369165ms)
+✔ acceptance report rejects malformed assetId instead of persisting it (1.106983ms)
+✔ acceptance report rejects unexpected locale, scenario and provider path (0.323556ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24.393974

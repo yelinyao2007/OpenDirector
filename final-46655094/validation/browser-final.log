@@ -1,0 +1,1194 @@
+2026-12-08T03:26:38.863Z pw:api => browserType.launch started
+2026-12-08T03:26:38.918Z pw:api <= browserType.launch succeeded
+2026-12-08T03:26:38.940Z pw:api => browser.newPage started
+2026-12-08T03:26:38.960Z pw:api <= browser.newPage succeeded
+2026-12-08T03:26:38.961Z pw:api => page.addInitScript started
+2026-12-08T03:26:38.962Z pw:api <= page.addInitScript succeeded
+2026-12-08T03:26:39.084Z pw:api => page.goto started
+2026-12-08T03:26:39.085Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/7b800fb7-ae45-448a-9561-f596f1dfd446?creation=unified", waiting until "domcontentloaded"
+2026-12-08T03:26:39.091Z pw:api   "commit" event fired
+2026-12-08T03:26:39.091Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/7b800fb7-ae45-448a-9561-f596f1dfd446?creation=unified"
+2026-12-08T03:26:39.215Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:39.215Z pw:api <= page.goto succeeded
+2026-12-08T03:26:39.215Z pw:api => locator.waitFor started
+2026-12-08T03:26:39.215Z pw:api   "load" event fired
+2026-12-08T03:26:39.216Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:26:40.049Z pw:api   navigated to "http://127.0.0.1:5599/projects/7b800fb7-ae45-448a-9561-f596f1dfd446?creation=unified"
+2026-12-08T03:26:40.613Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:26:40.613Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:40.613Z pw:api => locator.click started
+2026-12-08T03:26:40.614Z pw:api waiting for getByRole('button', { name: 'Settings', exact: true })
+2026-12-08T03:26:40.618Z pw:api   locator resolved to <button type="button" aria-pressed="false" aria-label="Settings" class="cw-icon-button ">…</button>
+2026-12-08T03:26:40.619Z pw:api attempting click action
+2026-12-08T03:26:40.619Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.639Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.639Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.640Z pw:api   done scrolling
+2026-12-08T03:26:40.642Z pw:api   performing click action
+2026-12-08T03:26:40.676Z pw:api   click action done
+2026-12-08T03:26:40.676Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:40.676Z pw:api   navigations have finished
+2026-12-08T03:26:40.676Z pw:api <= locator.click succeeded
+2026-12-08T03:26:40.677Z pw:api => locator.click started
+2026-12-08T03:26:40.677Z pw:api waiting for getByRole('button', { name: 'Model connections', exact: true })
+2026-12-08T03:26:40.684Z pw:api   locator resolved to <button type="button" aria-controls="settings-content">…</button>
+2026-12-08T03:26:40.686Z pw:api attempting click action
+2026-12-08T03:26:40.686Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.706Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.706Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.707Z pw:api   done scrolling
+2026-12-08T03:26:40.709Z pw:api   performing click action
+2026-12-08T03:26:40.718Z pw:api   click action done
+2026-12-08T03:26:40.718Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:40.719Z pw:api   navigations have finished
+2026-12-08T03:26:40.719Z pw:api <= locator.click succeeded
+2026-12-08T03:26:40.719Z pw:api => locator.click started
+2026-12-08T03:26:40.721Z pw:api waiting for locator('.cw-model-setup-row').filter({ hasText: 'Video model' }).getByRole('button')
+2026-12-08T03:26:40.726Z pw:api   locator resolved to <button class="cw-settings-button">Configure</button>
+2026-12-08T03:26:40.727Z pw:api attempting click action
+2026-12-08T03:26:40.727Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.756Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.756Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.757Z pw:api   done scrolling
+2026-12-08T03:26:40.759Z pw:api   performing click action
+2026-12-08T03:26:40.767Z pw:api   click action done
+2026-12-08T03:26:40.767Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:40.768Z pw:api   navigations have finished
+2026-12-08T03:26:40.768Z pw:api <= locator.click succeeded
+2026-12-08T03:26:40.768Z pw:api => locator.click started
+2026-12-08T03:26:40.768Z pw:api waiting for getByRole('button', { name: 'Add service', exact: true })
+2026-12-08T03:26:40.771Z pw:api   locator resolved to <button class="cw-settings-button">Add service</button>
+2026-12-08T03:26:40.772Z pw:api attempting click action
+2026-12-08T03:26:40.772Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.806Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.806Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.806Z pw:api   done scrolling
+2026-12-08T03:26:40.808Z pw:api   performing click action
+2026-12-08T03:26:40.831Z pw:api   click action done
+2026-12-08T03:26:40.831Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:40.833Z pw:api   navigations have finished
+2026-12-08T03:26:40.833Z pw:api <= locator.click succeeded
+2026-12-08T03:26:40.834Z pw:api => locator.click started
+2026-12-08T03:26:40.834Z pw:api waiting for getByRole('combobox', { name: 'Provider', exact: true })
+2026-12-08T03:26:40.836Z pw:api   locator resolved to <button type="button" role="combobox" aria-label="Provider" aria-expanded="false" aria-haspopup="listbox" class="cw-provider-trigger" data-value="vllm-omni-video">…</button>
+2026-12-08T03:26:40.837Z pw:api attempting click action
+2026-12-08T03:26:40.837Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.856Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.856Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.856Z pw:api   done scrolling
+2026-12-08T03:26:40.858Z pw:api   performing click action
+2026-12-08T03:26:40.872Z pw:api   click action done
+2026-12-08T03:26:40.872Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:40.875Z pw:api   navigations have finished
+2026-12-08T03:26:40.875Z pw:api <= locator.click succeeded
+2026-12-08T03:26:40.875Z pw:api => locator.click started
+2026-12-08T03:26:40.876Z pw:api waiting for locator('[role="option"][data-option-id="opendev-magi-2"]')
+2026-12-08T03:26:40.877Z pw:api   locator resolved to <button type="button" role="option" aria-selected="false" aria-label="OpenDev video" data-option-id="opendev-magi-2">…</button>
+2026-12-08T03:26:40.878Z pw:api attempting click action
+2026-12-08T03:26:40.878Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.906Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.906Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.907Z pw:api   done scrolling
+2026-12-08T03:26:40.909Z pw:api   performing click action
+2026-12-08T03:26:40.920Z pw:api   click action done
+2026-12-08T03:26:40.920Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:40.921Z pw:api   navigations have finished
+2026-12-08T03:26:40.921Z pw:api <= locator.click succeeded
+2026-12-08T03:26:40.921Z pw:api => locator.inputValue started
+2026-12-08T03:26:40.921Z pw:api waiting for getByLabel('Service URL (Base URL)', { exact: true })
+2026-12-08T03:26:40.927Z pw:api   locator resolved to <input type="url" required="" maxlength="2048" aria-describedby="_r_v_-url-note" value="https://api.openai-next.com" placeholder="Enter your service's API base URL"/>
+2026-12-08T03:26:40.927Z pw:api <= locator.inputValue succeeded
+2026-12-08T03:26:40.927Z pw:api => locator.fill started
+2026-12-08T03:26:40.928Z pw:api waiting for getByLabel('API Key', { exact: true })
+2026-12-08T03:26:40.930Z pw:api   locator resolved to <input value="" required="" id="_r_v_-key" type="password" maxlength="8192" autocomplete="off" spellcheck="false" placeholder="Enter the API key provided by the service"/>
+2026-12-08T03:26:40.932Z pw:api   fill("fixture-model-key")
+2026-12-08T03:26:40.932Z pw:api attempting fill action
+2026-12-08T03:26:40.932Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-08T03:26:40.938Z pw:api <= locator.fill succeeded
+2026-12-08T03:26:40.938Z pw:api => locator.fill started
+2026-12-08T03:26:40.939Z pw:api waiting for getByLabel('NextLabs upload token', { exact: true })
+2026-12-08T03:26:40.941Z pw:api   locator resolved to <input value="" type="password" maxlength="8192" autocomplete="off" spellcheck="false" placeholder="nlab_…"/>
+2026-12-08T03:26:40.942Z pw:api   fill("nlab_fixture_upload")
+2026-12-08T03:26:40.942Z pw:api attempting fill action
+2026-12-08T03:26:40.942Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-08T03:26:40.949Z pw:api <= locator.fill succeeded
+2026-12-08T03:26:40.949Z pw:api => locator.check started
+2026-12-08T03:26:40.950Z pw:api waiting for locator('.cw-model-option').filter({ has: getByRole('checkbox', { name: 'magi-2', exact: true }) }).getByRole('checkbox', { name: 'magi-2', exact: true })
+2026-12-08T03:26:40.952Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:26:40.954Z pw:api <= locator.check succeeded
+2026-12-08T03:26:40.954Z pw:api => locator.click started
+2026-12-08T03:26:40.954Z pw:api waiting for locator('.cw-model-option').filter({ has: getByRole('checkbox', { name: 'magi-2', exact: true }) }).locator('.cw-model-row-toggle')
+2026-12-08T03:26:40.957Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-label="Show service capabilities for magi-2" class="cw-settings-button cw-settings-button-quiet cw-model-row-toggle">…</button>
+2026-12-08T03:26:40.958Z pw:api attempting click action
+2026-12-08T03:26:40.958Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:40.989Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:40.989Z pw:api   scrolling into view if needed
+2026-12-08T03:26:40.989Z pw:api   done scrolling
+2026-12-08T03:26:40.991Z pw:api   performing click action
+2026-12-08T03:26:41.000Z pw:api   click action done
+2026-12-08T03:26:41.000Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:41.001Z pw:api   navigations have finished
+2026-12-08T03:26:41.001Z pw:api <= locator.click succeeded
+2026-12-08T03:26:41.001Z pw:api => locator.waitFor started
+2026-12-08T03:26:41.001Z pw:api waiting for getByText('Text and linked media to video', { exact: true }) to be visible
+2026-12-08T03:26:41.003Z pw:api   locator resolved to visible <span>Text and linked media to video</span>
+2026-12-08T03:26:41.003Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:41.003Z pw:api => locator.waitFor started
+2026-12-08T03:26:41.003Z pw:api waiting for getByText('1080P', { exact: true }) to be visible
+2026-12-08T03:26:41.790Z pw:api   locator resolved to visible <span>1080P</span>
+2026-12-08T03:26:41.790Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:41.790Z pw:api => page.screenshot started
+2026-12-08T03:26:41.791Z pw:api taking page screenshot
+2026-12-08T03:26:41.792Z pw:api waiting for fonts to load...
+2026-12-08T03:26:41.794Z pw:api fonts loaded
+2026-12-08T03:26:41.857Z pw:api <= page.screenshot succeeded
+2026-12-08T03:26:41.858Z pw:api => locator.scrollIntoViewIfNeeded started
+2026-12-08T03:26:41.858Z pw:api waiting for getByText('Text and linked media to video', { exact: true })
+2026-12-08T03:26:41.883Z pw:api   locator resolved to visible <span>Text and linked media to video</span>
+2026-12-08T03:26:41.906Z pw:api attempting scroll into view action
+2026-12-08T03:26:41.907Z pw:api   waiting for element to be stable
+2026-12-08T03:26:41.940Z pw:api <= locator.scrollIntoViewIfNeeded succeeded
+2026-12-08T03:26:41.940Z pw:api => page.screenshot started
+2026-12-08T03:26:41.940Z pw:api taking page screenshot
+2026-12-08T03:26:41.941Z pw:api waiting for fonts to load...
+2026-12-08T03:26:41.943Z pw:api fonts loaded
+2026-12-08T03:26:42.008Z pw:api <= page.screenshot succeeded
+2026-12-08T03:26:42.009Z pw:api => locator.click started
+2026-12-08T03:26:42.010Z pw:api waiting for getByRole('button', { name: 'Save service', exact: true })
+2026-12-08T03:26:42.014Z pw:api   locator resolved to <button type="submit" class="cw-settings-button cw-settings-button-primary">Save service</button>
+2026-12-08T03:26:42.017Z pw:api attempting click action
+2026-12-08T03:26:42.017Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:42.038Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:42.038Z pw:api   scrolling into view if needed
+2026-12-08T03:26:42.039Z pw:api   done scrolling
+2026-12-08T03:26:42.041Z pw:api   performing click action
+2026-12-08T03:26:42.053Z pw:api   click action done
+2026-12-08T03:26:42.053Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:42.053Z pw:api   navigations have finished
+2026-12-08T03:26:42.053Z pw:api <= locator.click succeeded
+2026-12-08T03:26:42.054Z pw:api => locator.waitFor started
+2026-12-08T03:26:42.054Z pw:api waiting for getByRole('button', { name: 'Add service', exact: true }) to be visible
+2026-12-08T03:26:42.852Z pw:api   locator resolved to visible <button class="cw-settings-button cw-settings-button-primary">…</button>
+2026-12-08T03:26:42.852Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:42.852Z pw:api => locator.click started
+2026-12-08T03:26:42.852Z pw:api waiting for getByRole('button', { name: 'Close settings', exact: true })
+2026-12-08T03:26:42.855Z pw:api   locator resolved to <button class="cw-settings-close" aria-label="Close settings">…</button>
+2026-12-08T03:26:42.856Z pw:api attempting click action
+2026-12-08T03:26:42.856Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:42.888Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:42.888Z pw:api   scrolling into view if needed
+2026-12-08T03:26:42.889Z pw:api   done scrolling
+2026-12-08T03:26:42.891Z pw:api   performing click action
+2026-12-08T03:26:42.921Z pw:api   click action done
+2026-12-08T03:26:42.921Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:42.923Z pw:api   navigations have finished
+2026-12-08T03:26:42.924Z pw:api <= locator.click succeeded
+2026-12-08T03:26:43.069Z pw:api => page.goto started
+2026-12-08T03:26:43.069Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified", waiting until "load"
+2026-12-08T03:26:43.080Z pw:api   "commit" event fired
+2026-12-08T03:26:43.080Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified"
+2026-12-08T03:26:43.144Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:43.144Z pw:api   "load" event fired
+2026-12-08T03:26:43.144Z pw:api <= page.goto succeeded
+2026-12-08T03:26:43.145Z pw:api => locator.waitFor started
+2026-12-08T03:26:43.145Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:26:43.482Z pw:api   navigated to "http://127.0.0.1:5599/projects/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified"
+2026-12-08T03:26:43.536Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:26:43.537Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:43.542Z pw:api => page.evaluate started
+2026-12-08T03:26:44.881Z pw:api <= page.evaluate succeeded
+2026-12-08T03:26:44.882Z pw:api => page.reload started
+2026-12-08T03:26:44.882Z pw:api waiting for navigation until "load"
+2026-12-08T03:26:44.928Z pw:api   "commit" event fired
+2026-12-08T03:26:44.929Z pw:api   navigated to "http://127.0.0.1:5599/projects/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified"
+2026-12-08T03:26:44.929Z pw:api   navigated to "http://127.0.0.1:5599/projects/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified"
+2026-12-08T03:26:44.991Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:44.991Z pw:api   "load" event fired
+2026-12-08T03:26:44.992Z pw:api <= page.reload succeeded
+2026-12-08T03:26:44.992Z pw:api => locator.click started
+2026-12-08T03:26:44.993Z pw:api waiting for locator('.react-flow__node[data-id="0bf22ef7-a5b5-498e-a53d-12f3f4dbf933"]')
+2026-12-08T03:26:45.429Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="Video node: " aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="0bf22ef7-a5b5-498e-a53d-12f3f4dbf933" data-testid="rf__node-0bf22ef7-a5b5-498e-a53d-12f3f4dbf933" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:26:45.449Z pw:api attempting click action
+2026-12-08T03:26:45.449Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:45.509Z pw:api   element is not stable
+2026-12-08T03:26:45.509Z pw:api retrying click action
+2026-12-08T03:26:45.509Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:45.578Z pw:api   element is not stable
+2026-12-08T03:26:45.578Z pw:api retrying click action
+2026-12-08T03:26:45.578Z pw:api   waiting 20ms
+2026-12-08T03:26:45.620Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:45.655Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:45.655Z pw:api   scrolling into view if needed
+2026-12-08T03:26:45.657Z pw:api   done scrolling
+2026-12-08T03:26:45.660Z pw:api   performing click action
+2026-12-08T03:26:45.739Z pw:api   click action done
+2026-12-08T03:26:45.739Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:45.740Z pw:api   navigations have finished
+2026-12-08T03:26:45.740Z pw:api <= locator.click succeeded
+2026-12-08T03:26:45.740Z pw:api => locator.click started
+2026-12-08T03:26:45.740Z pw:api waiting for getByRole('button', { name: 'Generation settings', exact: true })
+2026-12-08T03:26:45.745Z pw:api   locator resolved to <button type="button" aria-expanded="false" class="cw-parameter-trigger" aria-label="Generation settings">…</button>
+2026-12-08T03:26:45.746Z pw:api attempting click action
+2026-12-08T03:26:45.746Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:45.771Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:45.772Z pw:api   scrolling into view if needed
+2026-12-08T03:26:45.773Z pw:api   done scrolling
+2026-12-08T03:26:45.774Z pw:api   performing click action
+2026-12-08T03:26:45.801Z pw:api   click action done
+2026-12-08T03:26:45.801Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:45.811Z pw:api   navigations have finished
+2026-12-08T03:26:45.811Z pw:api <= locator.click succeeded
+2026-12-08T03:26:45.812Z pw:api => locator.uncheck started
+2026-12-08T03:26:45.812Z pw:api waiting for getByLabel('Generate audio', { exact: true })
+2026-12-08T03:26:45.816Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:26:45.819Z pw:api attempting click action
+2026-12-08T03:26:45.819Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:45.839Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:45.839Z pw:api   scrolling into view if needed
+2026-12-08T03:26:45.841Z pw:api   done scrolling
+2026-12-08T03:26:45.843Z pw:api   performing click action
+2026-12-08T03:26:45.875Z pw:api   click action done
+2026-12-08T03:26:45.875Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:45.876Z pw:api   navigations have finished
+2026-12-08T03:26:45.878Z pw:api <= locator.uncheck succeeded
+2026-12-08T03:26:46.993Z pw:api => page.screenshot started
+2026-12-08T03:26:46.993Z pw:api taking page screenshot
+2026-12-08T03:26:47.001Z pw:api waiting for fonts to load...
+2026-12-08T03:26:47.007Z pw:api fonts loaded
+2026-12-08T03:26:47.144Z pw:api <= page.screenshot succeeded
+2026-12-08T03:26:47.146Z pw:api => locator.click started
+2026-12-08T03:26:47.147Z pw:api waiting for getByRole('button', { name: 'Close settings', exact: true })
+2026-12-08T03:26:47.152Z pw:api   locator resolved to <button type="button" class="cw-icon-button" aria-label="Close settings">…</button>
+2026-12-08T03:26:47.153Z pw:api attempting click action
+2026-12-08T03:26:47.153Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:47.188Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:47.188Z pw:api   scrolling into view if needed
+2026-12-08T03:26:47.189Z pw:api   done scrolling
+2026-12-08T03:26:47.190Z pw:api   performing click action
+2026-12-08T03:26:47.200Z pw:api   click action done
+2026-12-08T03:26:47.200Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:47.201Z pw:api   navigations have finished
+2026-12-08T03:26:47.201Z pw:api <= locator.click succeeded
+2026-12-08T03:26:47.201Z pw:api => locator.click started
+2026-12-08T03:26:47.201Z pw:api waiting for getByRole('button', { name: 'Generate', exact: true })
+2026-12-08T03:26:47.204Z pw:api   locator resolved to <button type="button" class="cw-run-button" aria-label="Generate">…</button>
+2026-12-08T03:26:47.206Z pw:api attempting click action
+2026-12-08T03:26:47.206Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:47.238Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:47.238Z pw:api   scrolling into view if needed
+2026-12-08T03:26:47.239Z pw:api   done scrolling
+2026-12-08T03:26:47.242Z pw:api   performing click action
+2026-12-08T03:26:47.330Z pw:api   click action done
+2026-12-08T03:26:47.330Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:47.331Z pw:api   navigations have finished
+2026-12-08T03:26:47.331Z pw:api <= locator.click succeeded
+2026-12-08T03:26:48.565Z pw:api => page.reload started
+2026-12-08T03:26:48.565Z pw:api waiting for navigation until "load"
+2026-12-08T03:26:48.577Z pw:api   "commit" event fired
+2026-12-08T03:26:48.577Z pw:api   navigated to "http://127.0.0.1:5599/projects/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified"
+2026-12-08T03:26:48.577Z pw:api   navigated to "http://127.0.0.1:5599/projects/f30b4158-ade0-4fc2-ad02-18194f829c82?creation=unified"
+2026-12-08T03:26:48.644Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:48.644Z pw:api   "load" event fired
+2026-12-08T03:26:48.645Z pw:api <= page.reload succeeded
+2026-12-08T03:26:48.645Z pw:api => locator.waitFor started
+2026-12-08T03:26:48.645Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:26:49.036Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:26:49.036Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:49.037Z pw:api => locator.click started
+2026-12-08T03:26:49.037Z pw:api waiting for locator('.react-flow__node[data-id="0bf22ef7-a5b5-498e-a53d-12f3f4dbf933"]')
+2026-12-08T03:26:49.070Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="Video node: " aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="0bf22ef7-a5b5-498e-a53d-12f3f4dbf933" data-testid="rf__node-0bf22ef7-a5b5-498e-a53d-12f3f4dbf933" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:26:49.072Z pw:api attempting click action
+2026-12-08T03:26:49.072Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:49.104Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:49.105Z pw:api   scrolling into view if needed
+2026-12-08T03:26:49.105Z pw:api   done scrolling
+2026-12-08T03:26:49.107Z pw:api   performing click action
+2026-12-08T03:26:49.263Z pw:api   click action done
+2026-12-08T03:26:49.263Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:49.266Z pw:api   navigations have finished
+2026-12-08T03:26:49.266Z pw:api <= locator.click succeeded
+2026-12-08T03:26:49.267Z pw:api => page.waitForFunction started
+2026-12-08T03:26:51.005Z pw:api <= page.waitForFunction succeeded
+2026-12-08T03:26:51.005Z pw:api => page.screenshot started
+2026-12-08T03:26:51.006Z pw:api taking page screenshot
+2026-12-08T03:26:51.007Z pw:api waiting for fonts to load...
+2026-12-08T03:26:51.009Z pw:api fonts loaded
+2026-12-08T03:26:51.074Z pw:api <= page.screenshot succeeded
+2026-12-08T03:26:52.017Z pw:api => page.goto started
+2026-12-08T03:26:52.017Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified", waiting until "load"
+2026-12-08T03:26:52.027Z pw:api   "commit" event fired
+2026-12-08T03:26:52.027Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified"
+2026-12-08T03:26:52.085Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:52.085Z pw:api   "load" event fired
+2026-12-08T03:26:52.085Z pw:api <= page.goto succeeded
+2026-12-08T03:26:52.086Z pw:api => locator.waitFor started
+2026-12-08T03:26:52.086Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:26:52.427Z pw:api   navigated to "http://127.0.0.1:5599/projects/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified"
+2026-12-08T03:26:52.480Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:26:52.480Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:52.485Z pw:api => page.evaluate started
+2026-12-08T03:26:54.345Z pw:api <= page.evaluate succeeded
+2026-12-08T03:26:54.345Z pw:api => page.reload started
+2026-12-08T03:26:54.345Z pw:api waiting for navigation until "load"
+2026-12-08T03:26:54.388Z pw:api   "commit" event fired
+2026-12-08T03:26:54.388Z pw:api   navigated to "http://127.0.0.1:5599/projects/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified"
+2026-12-08T03:26:54.388Z pw:api   navigated to "http://127.0.0.1:5599/projects/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified"
+2026-12-08T03:26:54.437Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:54.438Z pw:api   "load" event fired
+2026-12-08T03:26:54.438Z pw:api <= page.reload succeeded
+2026-12-08T03:26:54.438Z pw:api => locator.click started
+2026-12-08T03:26:54.439Z pw:api waiting for locator('.react-flow__node[data-id="fcf41091-3c74-42bc-8a4d-23d4d6f922ba"]')
+2026-12-08T03:26:54.851Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="Video node: " aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="fcf41091-3c74-42bc-8a4d-23d4d6f922ba" data-testid="rf__node-fcf41091-3c74-42bc-8a4d-23d4d6f922ba" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:26:54.873Z pw:api attempting click action
+2026-12-08T03:26:54.873Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:54.946Z pw:api   element is not stable
+2026-12-08T03:26:54.946Z pw:api retrying click action
+2026-12-08T03:26:54.947Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:55.022Z pw:api   element is not stable
+2026-12-08T03:26:55.022Z pw:api retrying click action
+2026-12-08T03:26:55.022Z pw:api   waiting 20ms
+2026-12-08T03:26:55.065Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:55.084Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:55.084Z pw:api   scrolling into view if needed
+2026-12-08T03:26:55.091Z pw:api   done scrolling
+2026-12-08T03:26:55.101Z pw:api   performing click action
+2026-12-08T03:26:55.158Z pw:api   click action done
+2026-12-08T03:26:55.158Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:55.162Z pw:api   navigations have finished
+2026-12-08T03:26:55.162Z pw:api <= locator.click succeeded
+2026-12-08T03:26:55.163Z pw:api => locator.fill started
+2026-12-08T03:26:55.163Z pw:api waiting for getByRole('textbox', { name: 'Public HTTPS media URL', exact: true })
+2026-12-08T03:26:55.166Z pw:api   locator resolved to <input value="" type="url" maxlength="4096" spellcheck="false" aria-label="Public HTTPS media URL" placeholder="Public HTTPS media URL"/>
+2026-12-08T03:26:55.168Z pw:api   fill("https://assets.example.org/image.png")
+2026-12-08T03:26:55.168Z pw:api attempting fill action
+2026-12-08T03:26:55.168Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-08T03:26:55.172Z pw:api <= locator.fill succeeded
+2026-12-08T03:26:55.172Z pw:api => locator.click started
+2026-12-08T03:26:55.173Z pw:api waiting for getByRole('button', { name: 'Add link', exact: true })
+2026-12-08T03:26:55.176Z pw:api   locator resolved to <button type="button">Add link</button>
+2026-12-08T03:26:55.177Z pw:api attempting click action
+2026-12-08T03:26:55.177Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:55.201Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:55.201Z pw:api   scrolling into view if needed
+2026-12-08T03:26:55.202Z pw:api   done scrolling
+2026-12-08T03:26:55.203Z pw:api   performing click action
+2026-12-08T03:26:55.235Z pw:api   click action done
+2026-12-08T03:26:55.235Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:55.242Z pw:api   navigations have finished
+2026-12-08T03:26:55.242Z pw:api <= locator.click succeeded
+2026-12-08T03:26:57.652Z pw:api => locator.click started
+2026-12-08T03:26:57.652Z pw:api waiting for getByRole('button', { name: 'Generation settings', exact: true })
+2026-12-08T03:26:57.656Z pw:api   locator resolved to <button type="button" aria-expanded="false" class="cw-parameter-trigger" aria-label="Generation settings">…</button>
+2026-12-08T03:26:57.659Z pw:api attempting click action
+2026-12-08T03:26:57.659Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:57.705Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:57.705Z pw:api   scrolling into view if needed
+2026-12-08T03:26:57.706Z pw:api   done scrolling
+2026-12-08T03:26:57.707Z pw:api   performing click action
+2026-12-08T03:26:57.728Z pw:api   click action done
+2026-12-08T03:26:57.728Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:57.728Z pw:api   navigations have finished
+2026-12-08T03:26:57.729Z pw:api <= locator.click succeeded
+2026-12-08T03:26:57.730Z pw:api => locator.uncheck started
+2026-12-08T03:26:57.730Z pw:api waiting for getByLabel('Generate audio', { exact: true })
+2026-12-08T03:26:57.734Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:26:57.739Z pw:api attempting click action
+2026-12-08T03:26:57.739Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:57.770Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:57.770Z pw:api   scrolling into view if needed
+2026-12-08T03:26:57.771Z pw:api   done scrolling
+2026-12-08T03:26:57.774Z pw:api   performing click action
+2026-12-08T03:26:57.831Z pw:api   click action done
+2026-12-08T03:26:57.831Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:57.832Z pw:api   navigations have finished
+2026-12-08T03:26:57.834Z pw:api <= locator.uncheck succeeded
+2026-12-08T03:26:58.358Z pw:api => page.screenshot started
+2026-12-08T03:26:58.358Z pw:api taking page screenshot
+2026-12-08T03:26:58.373Z pw:api waiting for fonts to load...
+2026-12-08T03:26:58.376Z pw:api fonts loaded
+2026-12-08T03:26:58.444Z pw:api <= page.screenshot succeeded
+2026-12-08T03:26:58.445Z pw:api => locator.click started
+2026-12-08T03:26:58.445Z pw:api waiting for getByRole('button', { name: 'Close settings', exact: true })
+2026-12-08T03:26:58.451Z pw:api   locator resolved to <button type="button" class="cw-icon-button" aria-label="Close settings">…</button>
+2026-12-08T03:26:58.452Z pw:api attempting click action
+2026-12-08T03:26:58.452Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:58.486Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:58.486Z pw:api   scrolling into view if needed
+2026-12-08T03:26:58.487Z pw:api   done scrolling
+2026-12-08T03:26:58.488Z pw:api   performing click action
+2026-12-08T03:26:58.497Z pw:api   click action done
+2026-12-08T03:26:58.497Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:58.498Z pw:api   navigations have finished
+2026-12-08T03:26:58.498Z pw:api <= locator.click succeeded
+2026-12-08T03:26:58.498Z pw:api => locator.click started
+2026-12-08T03:26:58.498Z pw:api waiting for getByRole('button', { name: 'Generate', exact: true })
+2026-12-08T03:26:58.500Z pw:api   locator resolved to <button type="button" class="cw-run-button" aria-label="Generate">…</button>
+2026-12-08T03:26:58.501Z pw:api attempting click action
+2026-12-08T03:26:58.501Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:58.519Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:58.519Z pw:api   scrolling into view if needed
+2026-12-08T03:26:58.520Z pw:api   done scrolling
+2026-12-08T03:26:58.522Z pw:api   performing click action
+2026-12-08T03:26:58.611Z pw:api   click action done
+2026-12-08T03:26:58.611Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:58.612Z pw:api   navigations have finished
+2026-12-08T03:26:58.612Z pw:api <= locator.click succeeded
+2026-12-08T03:26:59.158Z pw:api => page.reload started
+2026-12-08T03:26:59.158Z pw:api waiting for navigation until "load"
+2026-12-08T03:26:59.167Z pw:api   "commit" event fired
+2026-12-08T03:26:59.167Z pw:api   navigated to "http://127.0.0.1:5599/projects/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified"
+2026-12-08T03:26:59.167Z pw:api   navigated to "http://127.0.0.1:5599/projects/7f344fb4-3a61-4bd6-ba49-81a0110ce60a?creation=unified"
+2026-12-08T03:26:59.231Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:26:59.231Z pw:api   "load" event fired
+2026-12-08T03:26:59.232Z pw:api <= page.reload succeeded
+2026-12-08T03:26:59.232Z pw:api => locator.waitFor started
+2026-12-08T03:26:59.232Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:26:59.638Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:26:59.638Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:26:59.639Z pw:api => locator.click started
+2026-12-08T03:26:59.639Z pw:api waiting for locator('.react-flow__node[data-id="fcf41091-3c74-42bc-8a4d-23d4d6f922ba"]')
+2026-12-08T03:26:59.678Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="Video node: " aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="fcf41091-3c74-42bc-8a4d-23d4d6f922ba" data-testid="rf__node-fcf41091-3c74-42bc-8a4d-23d4d6f922ba" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:26:59.680Z pw:api attempting click action
+2026-12-08T03:26:59.680Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:26:59.703Z pw:api   element is visible, enabled and stable
+2026-12-08T03:26:59.703Z pw:api   scrolling into view if needed
+2026-12-08T03:26:59.703Z pw:api   done scrolling
+2026-12-08T03:26:59.705Z pw:api   performing click action
+2026-12-08T03:26:59.876Z pw:api   click action done
+2026-12-08T03:26:59.876Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:26:59.897Z pw:api   navigations have finished
+2026-12-08T03:26:59.897Z pw:api <= locator.click succeeded
+2026-12-08T03:26:59.898Z pw:api => page.waitForFunction started
+2026-12-08T03:27:17.207Z pw:api <= page.waitForFunction succeeded
+2026-12-08T03:27:17.208Z pw:api => page.screenshot started
+2026-12-08T03:27:17.208Z pw:api taking page screenshot
+2026-12-08T03:27:17.217Z pw:api waiting for fonts to load...
+2026-12-08T03:27:01.694Z pw:api fonts loaded
+2026-12-08T03:27:01.801Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:02.627Z pw:api => page.goto started
+2026-12-08T03:27:02.628Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified", waiting until "load"
+2026-12-08T03:27:02.640Z pw:api   "commit" event fired
+2026-12-08T03:27:02.640Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified"
+2026-12-08T03:27:02.714Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:02.714Z pw:api   "load" event fired
+2026-12-08T03:27:02.715Z pw:api <= page.goto succeeded
+2026-12-08T03:27:02.715Z pw:api => locator.waitFor started
+2026-12-08T03:27:02.715Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:27:03.130Z pw:api   navigated to "http://127.0.0.1:5599/projects/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified"
+2026-12-08T03:27:03.214Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:27:03.215Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:03.219Z pw:api => locator.setInputFiles started
+2026-12-08T03:27:03.220Z pw:api waiting for getByLabel('Choose local asset files', { exact: true })
+2026-12-08T03:27:03.269Z pw:api   locator resolved to <input multiple type="file" class="sr-only" aria-label="Choose local asset files"/>
+2026-12-08T03:27:03.280Z pw:api <= locator.setInputFiles succeeded
+2026-12-08T03:27:06.131Z pw:api => page.evaluate started
+2026-12-08T03:27:06.226Z pw:api <= page.evaluate succeeded
+2026-12-08T03:27:06.226Z pw:api => page.reload started
+2026-12-08T03:27:06.226Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:06.289Z pw:api   "commit" event fired
+2026-12-08T03:27:06.289Z pw:api   navigated to "http://127.0.0.1:5599/projects/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified"
+2026-12-08T03:27:06.289Z pw:api   navigated to "http://127.0.0.1:5599/projects/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified"
+2026-12-08T03:27:06.372Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:06.373Z pw:api   "load" event fired
+2026-12-08T03:27:06.374Z pw:api <= page.reload succeeded
+2026-12-08T03:27:06.374Z pw:api => locator.click started
+2026-12-08T03:27:06.374Z pw:api waiting for locator('.react-flow__node[data-id="ebd8f635-4857-424c-89f5-dd406f41844c"]')
+2026-12-08T03:27:07.335Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="Video node: " aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="ebd8f635-4857-424c-89f5-dd406f41844c" data-testid="rf__node-ebd8f635-4857-424c-89f5-dd406f41844c" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:07.336Z pw:api attempting click action
+2026-12-08T03:27:07.336Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:07.365Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:07.365Z pw:api   scrolling into view if needed
+2026-12-08T03:27:07.366Z pw:api   done scrolling
+2026-12-08T03:27:07.368Z pw:api   performing click action
+2026-12-08T03:27:07.594Z pw:api   click action done
+2026-12-08T03:27:07.594Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:07.597Z pw:api   navigations have finished
+2026-12-08T03:27:07.598Z pw:api <= locator.click succeeded
+2026-12-08T03:27:07.598Z pw:api => locator.click started
+2026-12-08T03:27:07.598Z pw:api waiting for getByRole('button', { name: 'Generation settings', exact: true })
+2026-12-08T03:27:07.678Z pw:api   locator resolved to <button type="button" aria-expanded="false" class="cw-parameter-trigger" aria-label="Generation settings">…</button>
+2026-12-08T03:27:07.680Z pw:api attempting click action
+2026-12-08T03:27:07.680Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:07.703Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:07.703Z pw:api   scrolling into view if needed
+2026-12-08T03:27:07.704Z pw:api   done scrolling
+2026-12-08T03:27:07.707Z pw:api   performing click action
+2026-12-08T03:27:07.728Z pw:api   click action done
+2026-12-08T03:27:07.728Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:07.729Z pw:api   navigations have finished
+2026-12-08T03:27:07.729Z pw:api <= locator.click succeeded
+2026-12-08T03:27:07.730Z pw:api => locator.uncheck started
+2026-12-08T03:27:07.730Z pw:api waiting for getByLabel('Generate audio', { exact: true })
+2026-12-08T03:27:07.734Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:27:07.739Z pw:api attempting click action
+2026-12-08T03:27:07.739Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:07.765Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:07.765Z pw:api   scrolling into view if needed
+2026-12-08T03:27:07.766Z pw:api   done scrolling
+2026-12-08T03:27:07.769Z pw:api   performing click action
+2026-12-08T03:27:07.801Z pw:api   click action done
+2026-12-08T03:27:07.801Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:07.801Z pw:api   navigations have finished
+2026-12-08T03:27:07.809Z pw:api <= locator.uncheck succeeded
+2026-12-08T03:27:08.733Z pw:api => page.screenshot started
+2026-12-08T03:27:08.734Z pw:api taking page screenshot
+2026-12-08T03:27:08.745Z pw:api waiting for fonts to load...
+2026-12-08T03:27:08.777Z pw:api fonts loaded
+2026-12-08T03:27:08.912Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:08.913Z pw:api => locator.click started
+2026-12-08T03:27:08.913Z pw:api waiting for getByRole('button', { name: 'Close settings', exact: true })
+2026-12-08T03:27:08.926Z pw:api   locator resolved to <button type="button" class="cw-icon-button" aria-label="Close settings">…</button>
+2026-12-08T03:27:08.931Z pw:api attempting click action
+2026-12-08T03:27:08.931Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:08.948Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:08.948Z pw:api   scrolling into view if needed
+2026-12-08T03:27:08.949Z pw:api   done scrolling
+2026-12-08T03:27:08.952Z pw:api   performing click action
+2026-12-08T03:27:08.963Z pw:api   click action done
+2026-12-08T03:27:08.963Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:08.964Z pw:api   navigations have finished
+2026-12-08T03:27:08.964Z pw:api <= locator.click succeeded
+2026-12-08T03:27:08.964Z pw:api => locator.click started
+2026-12-08T03:27:08.965Z pw:api waiting for getByRole('button', { name: 'Generate', exact: true })
+2026-12-08T03:27:08.971Z pw:api   locator resolved to <button type="button" class="cw-run-button" aria-label="Generate">…</button>
+2026-12-08T03:27:08.972Z pw:api attempting click action
+2026-12-08T03:27:08.972Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:08.998Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:08.999Z pw:api   scrolling into view if needed
+2026-12-08T03:27:09.000Z pw:api   done scrolling
+2026-12-08T03:27:09.004Z pw:api   performing click action
+2026-12-08T03:27:09.069Z pw:api   click action done
+2026-12-08T03:27:09.069Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:09.070Z pw:api   navigations have finished
+2026-12-08T03:27:09.070Z pw:api <= locator.click succeeded
+2026-12-08T03:27:10.520Z pw:api => page.reload started
+2026-12-08T03:27:10.521Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:10.532Z pw:api   "commit" event fired
+2026-12-08T03:27:10.532Z pw:api   navigated to "http://127.0.0.1:5599/projects/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified"
+2026-12-08T03:27:10.532Z pw:api   navigated to "http://127.0.0.1:5599/projects/be2ac58b-a605-4905-9788-c608ff122eb0?creation=unified"
+2026-12-08T03:27:10.620Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:10.621Z pw:api   "load" event fired
+2026-12-08T03:27:10.621Z pw:api <= page.reload succeeded
+2026-12-08T03:27:10.622Z pw:api => locator.waitFor started
+2026-12-08T03:27:10.622Z pw:api waiting for getByText('Saved on this device', { exact: true }) to be visible
+2026-12-08T03:27:11.103Z pw:api   locator resolved to visible <span class="cw-save-status" title="Saved on this device">…</span>
+2026-12-08T03:27:11.103Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:11.103Z pw:api => locator.click started
+2026-12-08T03:27:11.103Z pw:api waiting for locator('.react-flow__node[data-id="ebd8f635-4857-424c-89f5-dd406f41844c"]')
+2026-12-08T03:27:11.133Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="Video node: " aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="ebd8f635-4857-424c-89f5-dd406f41844c" data-testid="rf__node-ebd8f635-4857-424c-89f5-dd406f41844c" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:11.163Z pw:api attempting click action
+2026-12-08T03:27:11.163Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:11.199Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:11.199Z pw:api   scrolling into view if needed
+2026-12-08T03:27:11.200Z pw:api   done scrolling
+2026-12-08T03:27:11.203Z pw:api   performing click action
+2026-12-08T03:27:11.384Z pw:api   click action done
+2026-12-08T03:27:11.384Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:11.385Z pw:api   navigations have finished
+2026-12-08T03:27:11.386Z pw:api <= locator.click succeeded
+2026-12-08T03:27:11.386Z pw:api => page.waitForFunction started
+2026-12-08T03:27:13.158Z pw:api <= page.waitForFunction succeeded
+2026-12-08T03:27:13.158Z pw:api => page.screenshot started
+2026-12-08T03:27:13.159Z pw:api taking page screenshot
+2026-12-08T03:27:13.165Z pw:api waiting for fonts to load...
+2026-12-08T03:27:13.168Z pw:api fonts loaded
+2026-12-08T03:27:13.295Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:14.085Z pw:api => page.close started
+2026-12-08T03:27:15.630Z pw:api <= page.close succeeded
+2026-12-08T03:27:15.653Z pw:api => browser.newPage started
+2026-12-08T03:27:15.673Z pw:api <= browser.newPage succeeded
+2026-12-08T03:27:15.673Z pw:api => page.addInitScript started
+2026-12-08T03:27:15.674Z pw:api <= page.addInitScript succeeded
+2026-12-08T03:27:15.752Z pw:api => page.goto started
+2026-12-08T03:27:15.753Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/15ef7e02-93e3-480f-90ce-58801d13daa2?creation=unified", waiting until "domcontentloaded"
+2026-12-08T03:27:15.761Z pw:api   "commit" event fired
+2026-12-08T03:27:15.761Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/15ef7e02-93e3-480f-90ce-58801d13daa2?creation=unified"
+2026-12-08T03:27:15.892Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:15.892Z pw:api <= page.goto succeeded
+2026-12-08T03:27:15.892Z pw:api => locator.waitFor started
+2026-12-08T03:27:15.893Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:27:15.894Z pw:api   "load" event fired
+2026-12-08T03:27:16.878Z pw:api   navigated to "http://127.0.0.1:5599/projects/15ef7e02-93e3-480f-90ce-58801d13daa2?creation=unified"
+2026-12-08T03:27:16.998Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:27:16.998Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:16.999Z pw:api => locator.click started
+2026-12-08T03:27:16.999Z pw:api waiting for getByRole('button', { name: '设置', exact: true })
+2026-12-08T03:27:17.032Z pw:api   locator resolved to <button type="button" aria-label="设置" aria-pressed="false" class="cw-icon-button ">…</button>
+2026-12-08T03:27:17.057Z pw:api attempting click action
+2026-12-08T03:27:17.057Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.091Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.091Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.095Z pw:api   done scrolling
+2026-12-08T03:27:17.098Z pw:api   performing click action
+2026-12-08T03:27:17.158Z pw:api   click action done
+2026-12-08T03:27:17.158Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.159Z pw:api   navigations have finished
+2026-12-08T03:27:17.160Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.160Z pw:api => locator.click started
+2026-12-08T03:27:17.160Z pw:api waiting for getByRole('button', { name: '模型接入', exact: true })
+2026-12-08T03:27:17.165Z pw:api   locator resolved to <button type="button" aria-controls="settings-content">…</button>
+2026-12-08T03:27:17.167Z pw:api attempting click action
+2026-12-08T03:27:17.167Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.185Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.185Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.186Z pw:api   done scrolling
+2026-12-08T03:27:17.189Z pw:api   performing click action
+2026-12-08T03:27:17.206Z pw:api   click action done
+2026-12-08T03:27:17.206Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.207Z pw:api   navigations have finished
+2026-12-08T03:27:17.208Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.208Z pw:api => locator.click started
+2026-12-08T03:27:17.209Z pw:api waiting for locator('.cw-model-setup-row').filter({ hasText: '视频模型' }).getByRole('button')
+2026-12-08T03:27:17.215Z pw:api   locator resolved to <button class="cw-settings-button">配置</button>
+2026-12-08T03:27:17.216Z pw:api attempting click action
+2026-12-08T03:27:17.216Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.235Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.235Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.236Z pw:api   done scrolling
+2026-12-08T03:27:17.239Z pw:api   performing click action
+2026-12-08T03:27:17.256Z pw:api   click action done
+2026-12-08T03:27:17.256Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.257Z pw:api   navigations have finished
+2026-12-08T03:27:17.257Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.257Z pw:api => locator.click started
+2026-12-08T03:27:17.257Z pw:api waiting for getByRole('button', { name: '添加服务', exact: true })
+2026-12-08T03:27:17.262Z pw:api   locator resolved to <button class="cw-settings-button">添加服务</button>
+2026-12-08T03:27:17.263Z pw:api attempting click action
+2026-12-08T03:27:17.263Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.285Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.285Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.286Z pw:api   done scrolling
+2026-12-08T03:27:17.289Z pw:api   performing click action
+2026-12-08T03:27:17.322Z pw:api   click action done
+2026-12-08T03:27:17.322Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.324Z pw:api   navigations have finished
+2026-12-08T03:27:17.324Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.325Z pw:api => locator.click started
+2026-12-08T03:27:17.325Z pw:api waiting for getByRole('combobox', { name: '提供商', exact: true })
+2026-12-08T03:27:17.329Z pw:api   locator resolved to <button type="button" role="combobox" aria-label="提供商" aria-expanded="false" aria-haspopup="listbox" class="cw-provider-trigger" data-value="vllm-omni-video">…</button>
+2026-12-08T03:27:17.331Z pw:api attempting click action
+2026-12-08T03:27:17.331Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.366Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.367Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.369Z pw:api   done scrolling
+2026-12-08T03:27:17.372Z pw:api   performing click action
+2026-12-08T03:27:17.412Z pw:api   click action done
+2026-12-08T03:27:17.412Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.413Z pw:api   navigations have finished
+2026-12-08T03:27:17.413Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.413Z pw:api => locator.click started
+2026-12-08T03:27:17.414Z pw:api waiting for locator('[role="option"][data-option-id="opendev-magi-2"]')
+2026-12-08T03:27:17.418Z pw:api   locator resolved to <button type="button" role="option" aria-selected="false" aria-label="OpenDev 视频" data-option-id="opendev-magi-2">…</button>
+2026-12-08T03:27:17.421Z pw:api attempting click action
+2026-12-08T03:27:17.421Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.435Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.435Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.436Z pw:api   done scrolling
+2026-12-08T03:27:17.441Z pw:api   performing click action
+2026-12-08T03:27:17.472Z pw:api   click action done
+2026-12-08T03:27:17.472Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.473Z pw:api   navigations have finished
+2026-12-08T03:27:17.473Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.474Z pw:api => locator.inputValue started
+2026-12-08T03:27:17.474Z pw:api waiting for getByLabel('服务地址（Base URL）', { exact: true })
+2026-12-08T03:27:17.480Z pw:api   locator resolved to <input type="url" required="" maxlength="2048" placeholder="输入服务的 API 根地址" aria-describedby="_r_v_-url-note" value="https://api.openai-next.com"/>
+2026-12-08T03:27:17.480Z pw:api <= locator.inputValue succeeded
+2026-12-08T03:27:17.481Z pw:api => locator.fill started
+2026-12-08T03:27:17.481Z pw:api waiting for getByLabel('API Key', { exact: true })
+2026-12-08T03:27:17.486Z pw:api   locator resolved to <input value="" required="" id="_r_v_-key" type="password" maxlength="8192" autocomplete="off" spellcheck="false" placeholder="输入服务提供的 API Key"/>
+2026-12-08T03:27:17.487Z pw:api   fill("fixture-model-key")
+2026-12-08T03:27:17.487Z pw:api attempting fill action
+2026-12-08T03:27:17.487Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-08T03:27:17.505Z pw:api <= locator.fill succeeded
+2026-12-08T03:27:17.506Z pw:api => locator.fill started
+2026-12-08T03:27:17.506Z pw:api waiting for getByLabel('NextLabs 上传令牌', { exact: true })
+2026-12-08T03:27:17.512Z pw:api   locator resolved to <input value="" type="password" maxlength="8192" autocomplete="off" spellcheck="false" placeholder="nlab_…"/>
+2026-12-08T03:27:17.514Z pw:api   fill("nlab_fixture_upload")
+2026-12-08T03:27:17.514Z pw:api attempting fill action
+2026-12-08T03:27:17.514Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-08T03:27:17.529Z pw:api <= locator.fill succeeded
+2026-12-08T03:27:17.530Z pw:api => locator.check started
+2026-12-08T03:27:17.531Z pw:api waiting for locator('.cw-model-option').filter({ has: getByRole('checkbox', { name: 'magi-2', exact: true }) }).getByRole('checkbox', { name: 'magi-2', exact: true })
+2026-12-08T03:27:17.538Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:27:17.544Z pw:api <= locator.check succeeded
+2026-12-08T03:27:17.544Z pw:api => locator.click started
+2026-12-08T03:27:17.545Z pw:api waiting for locator('.cw-model-option').filter({ has: getByRole('checkbox', { name: 'magi-2', exact: true }) }).locator('.cw-model-row-toggle')
+2026-12-08T03:27:17.549Z pw:api   locator resolved to <button type="button" aria-expanded="false" aria-label="展开 magi-2 的服务能力" class="cw-settings-button cw-settings-button-quiet cw-model-row-toggle">…</button>
+2026-12-08T03:27:17.551Z pw:api attempting click action
+2026-12-08T03:27:17.551Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:17.579Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:17.579Z pw:api   scrolling into view if needed
+2026-12-08T03:27:17.580Z pw:api   done scrolling
+2026-12-08T03:27:17.583Z pw:api   performing click action
+2026-12-08T03:27:17.607Z pw:api   click action done
+2026-12-08T03:27:17.608Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:17.609Z pw:api   navigations have finished
+2026-12-08T03:27:17.609Z pw:api <= locator.click succeeded
+2026-12-08T03:27:17.609Z pw:api => locator.waitFor started
+2026-12-08T03:27:17.610Z pw:api waiting for getByText('文生视频和素材参考生视频', { exact: true }) to be visible
+2026-12-08T03:27:17.614Z pw:api   locator resolved to visible <span>文生视频和素材参考生视频</span>
+2026-12-08T03:27:17.615Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:17.615Z pw:api => locator.waitFor started
+2026-12-08T03:27:17.615Z pw:api waiting for getByText('1080P', { exact: true }) to be visible
+2026-12-08T03:27:18.934Z pw:api   locator resolved to visible <span>1080P</span>
+2026-12-08T03:27:18.934Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:18.934Z pw:api => page.screenshot started
+2026-12-08T03:27:18.934Z pw:api taking page screenshot
+2026-12-08T03:27:18.936Z pw:api waiting for fonts to load...
+2026-12-08T03:27:18.937Z pw:api fonts loaded
+2026-12-08T03:27:18.989Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:18.990Z pw:api => locator.scrollIntoViewIfNeeded started
+2026-12-08T03:27:18.991Z pw:api waiting for getByText('文生视频和素材参考生视频', { exact: true })
+2026-12-08T03:27:18.995Z pw:api   locator resolved to visible <span>文生视频和素材参考生视频</span>
+2026-12-08T03:27:19.006Z pw:api attempting scroll into view action
+2026-12-08T03:27:19.006Z pw:api   waiting for element to be stable
+2026-12-08T03:27:19.035Z pw:api <= locator.scrollIntoViewIfNeeded succeeded
+2026-12-08T03:27:19.035Z pw:api => page.screenshot started
+2026-12-08T03:27:19.036Z pw:api taking page screenshot
+2026-12-08T03:27:19.036Z pw:api waiting for fonts to load...
+2026-12-08T03:27:19.038Z pw:api fonts loaded
+2026-12-08T03:27:19.095Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:19.096Z pw:api => locator.click started
+2026-12-08T03:27:19.096Z pw:api waiting for getByRole('button', { name: '保存服务', exact: true })
+2026-12-08T03:27:19.101Z pw:api   locator resolved to <button type="submit" class="cw-settings-button cw-settings-button-primary">保存服务</button>
+2026-12-08T03:27:19.103Z pw:api attempting click action
+2026-12-08T03:27:19.103Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:19.135Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:19.135Z pw:api   scrolling into view if needed
+2026-12-08T03:27:19.136Z pw:api   done scrolling
+2026-12-08T03:27:19.138Z pw:api   performing click action
+2026-12-08T03:27:19.150Z pw:api   click action done
+2026-12-08T03:27:19.150Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:19.152Z pw:api   navigations have finished
+2026-12-08T03:27:19.153Z pw:api <= locator.click succeeded
+2026-12-08T03:27:19.153Z pw:api => locator.waitFor started
+2026-12-08T03:27:19.153Z pw:api waiting for getByRole('button', { name: '添加服务', exact: true }) to be visible
+2026-12-08T03:27:19.947Z pw:api   locator resolved to visible <button class="cw-settings-button cw-settings-button-primary">…</button>
+2026-12-08T03:27:19.948Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:19.948Z pw:api => locator.click started
+2026-12-08T03:27:19.948Z pw:api waiting for getByRole('button', { name: '关闭设置', exact: true })
+2026-12-08T03:27:19.951Z pw:api   locator resolved to <button aria-label="关闭设置" class="cw-settings-close">…</button>
+2026-12-08T03:27:19.952Z pw:api attempting click action
+2026-12-08T03:27:19.952Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:19.968Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:19.968Z pw:api   scrolling into view if needed
+2026-12-08T03:27:19.969Z pw:api   done scrolling
+2026-12-08T03:27:19.971Z pw:api   performing click action
+2026-12-08T03:27:19.999Z pw:api   click action done
+2026-12-08T03:27:19.999Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:19.999Z pw:api   navigations have finished
+2026-12-08T03:27:19.999Z pw:api <= locator.click succeeded
+2026-12-08T03:27:20.098Z pw:api => page.goto started
+2026-12-08T03:27:20.098Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified", waiting until "load"
+2026-12-08T03:27:20.108Z pw:api   "commit" event fired
+2026-12-08T03:27:20.109Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified"
+2026-12-08T03:27:20.186Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:20.186Z pw:api   "load" event fired
+2026-12-08T03:27:20.186Z pw:api <= page.goto succeeded
+2026-12-08T03:27:20.187Z pw:api => locator.waitFor started
+2026-12-08T03:27:20.187Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:27:20.547Z pw:api   navigated to "http://127.0.0.1:5599/projects/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified"
+2026-12-08T03:27:20.618Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:27:20.619Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:20.624Z pw:api => page.evaluate started
+2026-12-08T03:27:23.260Z pw:api <= page.evaluate succeeded
+2026-12-08T03:27:23.260Z pw:api => page.reload started
+2026-12-08T03:27:23.261Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:23.349Z pw:api   "commit" event fired
+2026-12-08T03:27:23.350Z pw:api   navigated to "http://127.0.0.1:5599/projects/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified"
+2026-12-08T03:27:23.350Z pw:api   navigated to "http://127.0.0.1:5599/projects/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified"
+2026-12-08T03:27:23.423Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:23.423Z pw:api   "load" event fired
+2026-12-08T03:27:23.424Z pw:api <= page.reload succeeded
+2026-12-08T03:27:23.424Z pw:api => locator.click started
+2026-12-08T03:27:23.424Z pw:api waiting for locator('.react-flow__node[data-id="5535eb9e-d9e0-42ad-a658-4701d5b6a1ef"]')
+2026-12-08T03:27:24.002Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="视频节点：" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="5535eb9e-d9e0-42ad-a658-4701d5b6a1ef" data-testid="rf__node-5535eb9e-d9e0-42ad-a658-4701d5b6a1ef" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:24.054Z pw:api attempting click action
+2026-12-08T03:27:24.054Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:24.161Z pw:api   element is not stable
+2026-12-08T03:27:24.161Z pw:api retrying click action
+2026-12-08T03:27:24.161Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:24.240Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:24.240Z pw:api   scrolling into view if needed
+2026-12-08T03:27:24.244Z pw:api   done scrolling
+2026-12-08T03:27:24.247Z pw:api   performing click action
+2026-12-08T03:27:24.477Z pw:api   click action done
+2026-12-08T03:27:24.477Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:24.513Z pw:api   navigations have finished
+2026-12-08T03:27:24.513Z pw:api <= locator.click succeeded
+2026-12-08T03:27:24.513Z pw:api => locator.click started
+2026-12-08T03:27:24.514Z pw:api waiting for getByRole('button', { name: '生成参数', exact: true })
+2026-12-08T03:27:24.529Z pw:api   locator resolved to <button type="button" aria-label="生成参数" aria-expanded="false" class="cw-parameter-trigger">…</button>
+2026-12-08T03:27:24.531Z pw:api attempting click action
+2026-12-08T03:27:24.531Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:24.553Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:24.553Z pw:api   scrolling into view if needed
+2026-12-08T03:27:24.554Z pw:api   done scrolling
+2026-12-08T03:27:24.557Z pw:api   performing click action
+2026-12-08T03:27:24.640Z pw:api   click action done
+2026-12-08T03:27:24.641Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:24.642Z pw:api   navigations have finished
+2026-12-08T03:27:24.642Z pw:api <= locator.click succeeded
+2026-12-08T03:27:24.643Z pw:api => locator.uncheck started
+2026-12-08T03:27:24.643Z pw:api waiting for getByLabel('生成音频', { exact: true })
+2026-12-08T03:27:24.648Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:27:24.652Z pw:api attempting click action
+2026-12-08T03:27:24.652Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:24.686Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:24.686Z pw:api   scrolling into view if needed
+2026-12-08T03:27:24.686Z pw:api   done scrolling
+2026-12-08T03:27:24.689Z pw:api   performing click action
+2026-12-08T03:27:24.779Z pw:api   click action done
+2026-12-08T03:27:24.779Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:24.779Z pw:api   navigations have finished
+2026-12-08T03:27:24.781Z pw:api <= locator.uncheck succeeded
+2026-12-08T03:27:26.734Z pw:api => page.screenshot started
+2026-12-08T03:27:26.735Z pw:api taking page screenshot
+2026-12-08T03:27:26.738Z pw:api waiting for fonts to load...
+2026-12-08T03:27:26.745Z pw:api fonts loaded
+2026-12-08T03:27:26.885Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:26.887Z pw:api => locator.click started
+2026-12-08T03:27:26.888Z pw:api waiting for getByRole('button', { name: '关闭参数', exact: true })
+2026-12-08T03:27:26.903Z pw:api   locator resolved to <button type="button" aria-label="关闭参数" class="cw-icon-button">…</button>
+2026-12-08T03:27:26.909Z pw:api attempting click action
+2026-12-08T03:27:26.909Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:26.947Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:26.947Z pw:api   scrolling into view if needed
+2026-12-08T03:27:26.948Z pw:api   done scrolling
+2026-12-08T03:27:26.952Z pw:api   performing click action
+2026-12-08T03:27:26.975Z pw:api   click action done
+2026-12-08T03:27:26.975Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:26.978Z pw:api   navigations have finished
+2026-12-08T03:27:26.979Z pw:api <= locator.click succeeded
+2026-12-08T03:27:26.979Z pw:api => locator.click started
+2026-12-08T03:27:26.979Z pw:api waiting for getByRole('button', { name: '提交生成', exact: true })
+2026-12-08T03:27:26.985Z pw:api   locator resolved to <button type="button" aria-label="提交生成" class="cw-run-button">…</button>
+2026-12-08T03:27:26.988Z pw:api attempting click action
+2026-12-08T03:27:26.988Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:27.006Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:27.006Z pw:api   scrolling into view if needed
+2026-12-08T03:27:27.008Z pw:api   done scrolling
+2026-12-08T03:27:27.013Z pw:api   performing click action
+2026-12-08T03:27:27.200Z pw:api   click action done
+2026-12-08T03:27:27.200Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:27.204Z pw:api   navigations have finished
+2026-12-08T03:27:27.204Z pw:api <= locator.click succeeded
+2026-12-08T03:27:28.029Z pw:api => page.reload started
+2026-12-08T03:27:28.029Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:28.042Z pw:api   "commit" event fired
+2026-12-08T03:27:28.042Z pw:api   navigated to "http://127.0.0.1:5599/projects/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified"
+2026-12-08T03:27:28.042Z pw:api   navigated to "http://127.0.0.1:5599/projects/75e3ec61-3e5a-4128-847e-29b74215adaf?creation=unified"
+2026-12-08T03:27:28.123Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:28.124Z pw:api   "load" event fired
+2026-12-08T03:27:28.125Z pw:api <= page.reload succeeded
+2026-12-08T03:27:28.125Z pw:api => locator.waitFor started
+2026-12-08T03:27:28.125Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:27:28.628Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:27:28.629Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:28.629Z pw:api => locator.click started
+2026-12-08T03:27:28.630Z pw:api waiting for locator('.react-flow__node[data-id="5535eb9e-d9e0-42ad-a658-4701d5b6a1ef"]')
+2026-12-08T03:27:28.661Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="视频节点：" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="5535eb9e-d9e0-42ad-a658-4701d5b6a1ef" data-testid="rf__node-5535eb9e-d9e0-42ad-a658-4701d5b6a1ef" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:28.692Z pw:api attempting click action
+2026-12-08T03:27:28.693Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:28.756Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:28.756Z pw:api   scrolling into view if needed
+2026-12-08T03:27:28.763Z pw:api   done scrolling
+2026-12-08T03:27:28.776Z pw:api   performing click action
+2026-12-08T03:27:29.020Z pw:api   click action done
+2026-12-08T03:27:29.020Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:29.045Z pw:api   navigations have finished
+2026-12-08T03:27:29.046Z pw:api <= locator.click succeeded
+2026-12-08T03:27:29.047Z pw:api => page.waitForFunction started
+2026-12-08T03:27:30.692Z pw:api <= page.waitForFunction succeeded
+2026-12-08T03:27:30.692Z pw:api => page.screenshot started
+2026-12-08T03:27:30.693Z pw:api taking page screenshot
+2026-12-08T03:27:30.701Z pw:api waiting for fonts to load...
+2026-12-08T03:27:30.703Z pw:api fonts loaded
+2026-12-08T03:27:30.788Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:47.181Z pw:api => page.goto started
+2026-12-08T03:27:47.182Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified", waiting until "load"
+2026-12-08T03:27:47.193Z pw:api   "commit" event fired
+2026-12-08T03:27:47.193Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified"
+2026-12-08T03:27:47.270Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:47.270Z pw:api   "load" event fired
+2026-12-08T03:27:47.270Z pw:api <= page.goto succeeded
+2026-12-08T03:27:47.271Z pw:api => locator.waitFor started
+2026-12-08T03:27:47.271Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:27:32.215Z pw:api   navigated to "http://127.0.0.1:5599/projects/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified"
+2026-12-08T03:27:32.538Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:27:32.538Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:33.876Z pw:api => page.evaluate started
+2026-12-08T03:27:34.104Z pw:api <= page.evaluate succeeded
+2026-12-08T03:27:34.104Z pw:api => page.reload started
+2026-12-08T03:27:34.104Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:34.169Z pw:api   "commit" event fired
+2026-12-08T03:27:34.169Z pw:api   navigated to "http://127.0.0.1:5599/projects/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified"
+2026-12-08T03:27:34.169Z pw:api   navigated to "http://127.0.0.1:5599/projects/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified"
+2026-12-08T03:27:34.265Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:34.266Z pw:api   "load" event fired
+2026-12-08T03:27:34.267Z pw:api <= page.reload succeeded
+2026-12-08T03:27:34.267Z pw:api => locator.click started
+2026-12-08T03:27:34.268Z pw:api waiting for locator('.react-flow__node[data-id="4fcffeb5-da6b-4222-9347-2b1a49312345"]')
+2026-12-08T03:27:35.216Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="视频节点：" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="4fcffeb5-da6b-4222-9347-2b1a49312345" data-testid="rf__node-4fcffeb5-da6b-4222-9347-2b1a49312345" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:35.220Z pw:api attempting click action
+2026-12-08T03:27:35.220Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:35.310Z pw:api   element is not stable
+2026-12-08T03:27:35.311Z pw:api retrying click action
+2026-12-08T03:27:35.311Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:35.391Z pw:api   element is not stable
+2026-12-08T03:27:35.392Z pw:api retrying click action
+2026-12-08T03:27:35.392Z pw:api   waiting 20ms
+2026-12-08T03:27:35.485Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:35.500Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:35.501Z pw:api   scrolling into view if needed
+2026-12-08T03:27:35.502Z pw:api   done scrolling
+2026-12-08T03:27:35.504Z pw:api   performing click action
+2026-12-08T03:27:35.615Z pw:api   click action done
+2026-12-08T03:27:35.615Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:35.627Z pw:api   navigations have finished
+2026-12-08T03:27:35.628Z pw:api <= locator.click succeeded
+2026-12-08T03:27:35.628Z pw:api => locator.fill started
+2026-12-08T03:27:35.628Z pw:api waiting for getByRole('textbox', { name: '公网 HTTPS 素材链接', exact: true })
+2026-12-08T03:27:35.634Z pw:api   locator resolved to <input value="" type="url" maxlength="4096" spellcheck="false" aria-label="公网 HTTPS 素材链接" placeholder="公网 HTTPS 素材链接"/>
+2026-12-08T03:27:35.637Z pw:api   fill("https://assets.example.org/image.png")
+2026-12-08T03:27:35.637Z pw:api attempting fill action
+2026-12-08T03:27:35.637Z pw:api   waiting for element to be visible, enabled and editable
+2026-12-08T03:27:35.642Z pw:api <= locator.fill succeeded
+2026-12-08T03:27:35.643Z pw:api => locator.click started
+2026-12-08T03:27:35.643Z pw:api waiting for getByRole('button', { name: '添加链接', exact: true })
+2026-12-08T03:27:35.649Z pw:api   locator resolved to <button type="button">添加链接</button>
+2026-12-08T03:27:35.651Z pw:api attempting click action
+2026-12-08T03:27:35.651Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:35.691Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:35.691Z pw:api   scrolling into view if needed
+2026-12-08T03:27:35.692Z pw:api   done scrolling
+2026-12-08T03:27:35.695Z pw:api   performing click action
+2026-12-08T03:27:35.738Z pw:api   click action done
+2026-12-08T03:27:35.738Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:35.743Z pw:api   navigations have finished
+2026-12-08T03:27:35.744Z pw:api <= locator.click succeeded
+2026-12-08T03:27:37.226Z pw:api => locator.click started
+2026-12-08T03:27:37.226Z pw:api waiting for getByRole('button', { name: '生成参数', exact: true })
+2026-12-08T03:27:37.269Z pw:api   locator resolved to <button type="button" aria-label="生成参数" aria-expanded="false" class="cw-parameter-trigger">…</button>
+2026-12-08T03:27:37.300Z pw:api attempting click action
+2026-12-08T03:27:37.300Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:37.334Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:37.334Z pw:api   scrolling into view if needed
+2026-12-08T03:27:37.335Z pw:api   done scrolling
+2026-12-08T03:27:37.339Z pw:api   performing click action
+2026-12-08T03:27:37.366Z pw:api   click action done
+2026-12-08T03:27:37.366Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:37.369Z pw:api   navigations have finished
+2026-12-08T03:27:37.369Z pw:api <= locator.click succeeded
+2026-12-08T03:27:37.370Z pw:api => locator.uncheck started
+2026-12-08T03:27:37.370Z pw:api waiting for getByLabel('生成音频', { exact: true })
+2026-12-08T03:27:37.374Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:27:37.380Z pw:api attempting click action
+2026-12-08T03:27:37.380Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:37.408Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:37.408Z pw:api   scrolling into view if needed
+2026-12-08T03:27:37.409Z pw:api   done scrolling
+2026-12-08T03:27:37.412Z pw:api   performing click action
+2026-12-08T03:27:37.495Z pw:api   click action done
+2026-12-08T03:27:37.496Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:37.496Z pw:api   navigations have finished
+2026-12-08T03:27:37.498Z pw:api <= locator.uncheck succeeded
+2026-12-08T03:27:38.231Z pw:api => page.screenshot started
+2026-12-08T03:27:38.232Z pw:api taking page screenshot
+2026-12-08T03:27:38.235Z pw:api waiting for fonts to load...
+2026-12-08T03:27:38.238Z pw:api fonts loaded
+2026-12-08T03:27:38.346Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:38.348Z pw:api => locator.click started
+2026-12-08T03:27:38.348Z pw:api waiting for getByRole('button', { name: '关闭参数', exact: true })
+2026-12-08T03:27:38.355Z pw:api   locator resolved to <button type="button" aria-label="关闭参数" class="cw-icon-button">…</button>
+2026-12-08T03:27:38.358Z pw:api attempting click action
+2026-12-08T03:27:38.358Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:38.367Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:38.367Z pw:api   scrolling into view if needed
+2026-12-08T03:27:38.368Z pw:api   done scrolling
+2026-12-08T03:27:38.371Z pw:api   performing click action
+2026-12-08T03:27:38.386Z pw:api   click action done
+2026-12-08T03:27:38.386Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:38.387Z pw:api   navigations have finished
+2026-12-08T03:27:38.387Z pw:api <= locator.click succeeded
+2026-12-08T03:27:38.387Z pw:api => locator.click started
+2026-12-08T03:27:38.388Z pw:api waiting for getByRole('button', { name: '提交生成', exact: true })
+2026-12-08T03:27:38.395Z pw:api   locator resolved to <button type="button" aria-label="提交生成" class="cw-run-button">…</button>
+2026-12-08T03:27:38.396Z pw:api attempting click action
+2026-12-08T03:27:38.396Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:38.418Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:38.418Z pw:api   scrolling into view if needed
+2026-12-08T03:27:38.420Z pw:api   done scrolling
+2026-12-08T03:27:38.425Z pw:api   performing click action
+2026-12-08T03:27:38.630Z pw:api   click action done
+2026-12-08T03:27:38.631Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:38.632Z pw:api   navigations have finished
+2026-12-08T03:27:38.633Z pw:api <= locator.click succeeded
+2026-12-08T03:27:39.540Z pw:api => page.reload started
+2026-12-08T03:27:39.541Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:39.556Z pw:api   "commit" event fired
+2026-12-08T03:27:39.557Z pw:api   navigated to "http://127.0.0.1:5599/projects/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified"
+2026-12-08T03:27:39.557Z pw:api   navigated to "http://127.0.0.1:5599/projects/6ce584bb-ab89-4fd5-96f5-ebe04d2b072e?creation=unified"
+2026-12-08T03:27:39.648Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:39.649Z pw:api   "load" event fired
+2026-12-08T03:27:39.649Z pw:api <= page.reload succeeded
+2026-12-08T03:27:39.649Z pw:api => locator.waitFor started
+2026-12-08T03:27:39.650Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:27:40.120Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:27:40.120Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:40.120Z pw:api => locator.click started
+2026-12-08T03:27:40.121Z pw:api waiting for locator('.react-flow__node[data-id="4fcffeb5-da6b-4222-9347-2b1a49312345"]')
+2026-12-08T03:27:40.144Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="视频节点：" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="4fcffeb5-da6b-4222-9347-2b1a49312345" data-testid="rf__node-4fcffeb5-da6b-4222-9347-2b1a49312345" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:40.169Z pw:api attempting click action
+2026-12-08T03:27:40.169Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:40.208Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:40.208Z pw:api   scrolling into view if needed
+2026-12-08T03:27:40.211Z pw:api   done scrolling
+2026-12-08T03:27:40.214Z pw:api   performing click action
+2026-12-08T03:27:40.376Z pw:api   click action done
+2026-12-08T03:27:40.376Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:40.380Z pw:api   navigations have finished
+2026-12-08T03:27:40.380Z pw:api <= locator.click succeeded
+2026-12-08T03:27:40.381Z pw:api => page.waitForFunction started
+2026-12-08T03:27:42.046Z pw:api <= page.waitForFunction succeeded
+2026-12-08T03:27:42.047Z pw:api => page.screenshot started
+2026-12-08T03:27:42.048Z pw:api taking page screenshot
+2026-12-08T03:27:42.051Z pw:api waiting for fonts to load...
+2026-12-08T03:27:42.055Z pw:api fonts loaded
+2026-12-08T03:27:42.175Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:42.964Z pw:api => page.goto started
+2026-12-08T03:27:42.964Z pw:api navigating to "http://127.0.0.1:5599/ai-tool/ai-canvas/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified", waiting until "load"
+2026-12-08T03:27:42.974Z pw:api   "commit" event fired
+2026-12-08T03:27:42.974Z pw:api   navigated to "http://127.0.0.1:5599/ai-tool/ai-canvas/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified"
+2026-12-08T03:27:43.059Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:43.060Z pw:api   "load" event fired
+2026-12-08T03:27:43.061Z pw:api <= page.goto succeeded
+2026-12-08T03:27:43.061Z pw:api => locator.waitFor started
+2026-12-08T03:27:43.061Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:27:43.443Z pw:api   navigated to "http://127.0.0.1:5599/projects/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified"
+2026-12-08T03:27:43.517Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:27:43.517Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:27:43.521Z pw:api => locator.setInputFiles started
+2026-12-08T03:27:43.522Z pw:api waiting for getByLabel('选择本地素材文件', { exact: true })
+2026-12-08T03:27:43.567Z pw:api   locator resolved to <input multiple type="file" class="sr-only" aria-label="选择本地素材文件"/>
+2026-12-08T03:27:43.578Z pw:api <= locator.setInputFiles succeeded
+2026-12-08T03:27:46.411Z pw:api => page.evaluate started
+2026-12-08T03:28:02.107Z pw:api <= page.evaluate succeeded
+2026-12-08T03:28:02.107Z pw:api => page.reload started
+2026-12-08T03:28:02.108Z pw:api waiting for navigation until "load"
+2026-12-08T03:28:02.185Z pw:api   "commit" event fired
+2026-12-08T03:28:02.186Z pw:api   navigated to "http://127.0.0.1:5599/projects/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified"
+2026-12-08T03:28:02.186Z pw:api   navigated to "http://127.0.0.1:5599/projects/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified"
+2026-12-08T03:28:02.263Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:28:02.263Z pw:api   "load" event fired
+2026-12-08T03:28:02.264Z pw:api <= page.reload succeeded
+2026-12-08T03:28:02.264Z pw:api => locator.click started
+2026-12-08T03:28:02.264Z pw:api waiting for locator('.react-flow__node[data-id="cec34a5e-f9b0-416a-837f-d8165847de80"]')
+2026-12-08T03:27:47.225Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="视频节点：" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="cec34a5e-f9b0-416a-837f-d8165847de80" data-testid="rf__node-cec34a5e-f9b0-416a-837f-d8165847de80" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:47.249Z pw:api attempting click action
+2026-12-08T03:27:47.249Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:47.315Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:47.315Z pw:api   scrolling into view if needed
+2026-12-08T03:27:47.316Z pw:api   done scrolling
+2026-12-08T03:27:47.339Z pw:api   performing click action
+2026-12-08T03:27:47.530Z pw:api   click action done
+2026-12-08T03:27:47.530Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:47.554Z pw:api   navigations have finished
+2026-12-08T03:27:47.554Z pw:api <= locator.click succeeded
+2026-12-08T03:27:47.555Z pw:api => locator.click started
+2026-12-08T03:27:47.555Z pw:api waiting for getByRole('button', { name: '生成参数', exact: true })
+2026-12-08T03:27:47.609Z pw:api   locator resolved to <button type="button" aria-label="生成参数" aria-expanded="false" class="cw-parameter-trigger">…</button>
+2026-12-08T03:27:47.611Z pw:api attempting click action
+2026-12-08T03:27:47.611Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:47.711Z pw:api   element is not stable
+2026-12-08T03:27:47.711Z pw:api retrying click action
+2026-12-08T03:27:47.711Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:47.742Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:47.742Z pw:api   scrolling into view if needed
+2026-12-08T03:27:47.743Z pw:api   done scrolling
+2026-12-08T03:27:47.746Z pw:api   performing click action
+2026-12-08T03:27:47.809Z pw:api   click action done
+2026-12-08T03:27:47.809Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:47.810Z pw:api   navigations have finished
+2026-12-08T03:27:47.810Z pw:api <= locator.click succeeded
+2026-12-08T03:27:47.811Z pw:api => locator.uncheck started
+2026-12-08T03:27:47.811Z pw:api waiting for getByLabel('生成音频', { exact: true })
+2026-12-08T03:27:47.860Z pw:api   locator resolved to <input checked type="checkbox"/>
+2026-12-08T03:27:47.870Z pw:api attempting click action
+2026-12-08T03:27:47.870Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:47.909Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:47.909Z pw:api   scrolling into view if needed
+2026-12-08T03:27:47.911Z pw:api   done scrolling
+2026-12-08T03:27:47.915Z pw:api   performing click action
+2026-12-08T03:27:48.011Z pw:api   click action done
+2026-12-08T03:27:48.011Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:48.011Z pw:api   navigations have finished
+2026-12-08T03:27:48.014Z pw:api <= locator.uncheck succeeded
+2026-12-08T03:27:49.293Z pw:api => page.screenshot started
+2026-12-08T03:27:49.294Z pw:api taking page screenshot
+2026-12-08T03:27:49.301Z pw:api waiting for fonts to load...
+2026-12-08T03:27:49.343Z pw:api fonts loaded
+2026-12-08T03:27:49.425Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:49.427Z pw:api => locator.click started
+2026-12-08T03:27:49.427Z pw:api waiting for getByRole('button', { name: '关闭参数', exact: true })
+2026-12-08T03:27:49.440Z pw:api   locator resolved to <button type="button" aria-label="关闭参数" class="cw-icon-button">…</button>
+2026-12-08T03:27:49.442Z pw:api attempting click action
+2026-12-08T03:27:49.442Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:49.465Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:49.465Z pw:api   scrolling into view if needed
+2026-12-08T03:27:49.466Z pw:api   done scrolling
+2026-12-08T03:27:49.471Z pw:api   performing click action
+2026-12-08T03:27:49.490Z pw:api   click action done
+2026-12-08T03:27:49.490Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:49.491Z pw:api   navigations have finished
+2026-12-08T03:27:49.492Z pw:api <= locator.click succeeded
+2026-12-08T03:27:49.492Z pw:api => locator.click started
+2026-12-08T03:27:49.492Z pw:api waiting for getByRole('button', { name: '提交生成', exact: true })
+2026-12-08T03:27:49.499Z pw:api   locator resolved to <button type="button" aria-label="提交生成" class="cw-run-button">…</button>
+2026-12-08T03:27:49.500Z pw:api attempting click action
+2026-12-08T03:27:49.500Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:49.526Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:49.526Z pw:api   scrolling into view if needed
+2026-12-08T03:27:49.527Z pw:api   done scrolling
+2026-12-08T03:27:49.530Z pw:api   performing click action
+2026-12-08T03:27:49.679Z pw:api   click action done
+2026-12-08T03:27:49.679Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:49.681Z pw:api   navigations have finished
+2026-12-08T03:27:49.682Z pw:api <= locator.click succeeded
+2026-12-08T03:27:51.154Z pw:api => page.reload started
+2026-12-08T03:27:51.155Z pw:api waiting for navigation until "load"
+2026-12-08T03:27:51.165Z pw:api   "commit" event fired
+2026-12-08T03:27:51.166Z pw:api   navigated to "http://127.0.0.1:5599/projects/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified"
+2026-12-08T03:27:51.166Z pw:api   navigated to "http://127.0.0.1:5599/projects/bddea041-9e7c-4ea1-9385-faa1089ce10b?creation=unified"
+2026-12-08T03:27:51.236Z pw:api   "domcontentloaded" event fired
+2026-12-08T03:27:51.236Z pw:api   "load" event fired
+2026-12-08T03:27:51.236Z pw:api <= page.reload succeeded
+2026-12-08T03:27:51.237Z pw:api => locator.waitFor started
+2026-12-08T03:27:51.237Z pw:api waiting for getByText('已保存到本机', { exact: true }) to be visible
+2026-12-08T03:28:07.256Z pw:api   locator resolved to visible <span title="已保存到本机" class="cw-save-status">…</span>
+2026-12-08T03:28:07.257Z pw:api <= locator.waitFor succeeded
+2026-12-08T03:28:07.257Z pw:api => locator.click started
+2026-12-08T03:28:07.257Z pw:api waiting for locator('.react-flow__node[data-id="cec34a5e-f9b0-416a-837f-d8165847de80"]')
+2026-12-08T03:27:51.747Z pw:api   locator resolved to <div tabindex="0" role="group" aria-label="视频节点：" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="cec34a5e-f9b0-416a-837f-d8165847de80" data-testid="rf__node-cec34a5e-f9b0-416a-837f-d8165847de80" class="react-flow__node react-flow__node-video nopan selectable draggable">…</div>
+2026-12-08T03:27:51.771Z pw:api attempting click action
+2026-12-08T03:27:51.771Z pw:api   waiting for element to be visible, enabled and stable
+2026-12-08T03:27:51.798Z pw:api   element is visible, enabled and stable
+2026-12-08T03:27:51.798Z pw:api   scrolling into view if needed
+2026-12-08T03:27:51.799Z pw:api   done scrolling
+2026-12-08T03:27:51.801Z pw:api   performing click action
+2026-12-08T03:27:52.006Z pw:api   click action done
+2026-12-08T03:27:52.006Z pw:api   waiting for scheduled navigations to finish
+2026-12-08T03:27:52.035Z pw:api   navigations have finished
+2026-12-08T03:27:52.035Z pw:api <= locator.click succeeded
+2026-12-08T03:27:52.036Z pw:api => page.waitForFunction started
+2026-12-08T03:27:53.703Z pw:api <= page.waitForFunction succeeded
+2026-12-08T03:27:53.704Z pw:api => page.screenshot started
+2026-12-08T03:27:53.704Z pw:api taking page screenshot
+2026-12-08T03:27:53.706Z pw:api waiting for fonts to load...
+2026-12-08T03:27:53.707Z pw:api fonts loaded
+2026-12-08T03:27:53.792Z pw:api <= page.screenshot succeeded
+2026-12-08T03:27:54.446Z pw:api => page.close started
+2026-12-08T03:27:56.415Z pw:api <= page.close succeeded
+{"passed":true,"scenarios":6,"output":"/tmp/pr685-security-browser-final"}
+2026-12-08T03:27:56.425Z pw:api => browser.close started
+2026-12-08T03:27:56.461Z pw:api <= browser.close succeeded

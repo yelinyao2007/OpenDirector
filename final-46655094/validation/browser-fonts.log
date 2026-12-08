@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.react-flow__node[data-id="dbf03f44-7992-46cf-b0b7-8c48ce57aaef"]')[22m
+
+    at /tmp/pr685-security-check/tests/browser/nextlabs_upload.mjs:140:76 {
+  log: [
+    `  - waiting for locator('.react-flow__node[data-id="dbf03f44-7992-46cf-b0b7-8c48ce57aaef"]')`
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
