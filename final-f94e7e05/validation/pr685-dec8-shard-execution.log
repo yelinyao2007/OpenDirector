@@ -1,0 +1,1 @@
+{"tests": 4134, "layers": {"ready": 4036, "merge": 86, "nightly": 12}, "unmarked": 3725, "capabilities": 18, "representative_cases": 152, "representative_outcomes": {"passed": 152}, "browser_gate": 1, "shards": {"core": 2860, "agent-cli": 506, "media": 768}}

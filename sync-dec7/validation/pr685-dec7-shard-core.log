@@ -1,0 +1,314 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+.......................................................................F [  7%]
+.F...................................................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+...........................................................sssssssssssss [ 48%]
+ss...................................................................... [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+.........................................................sssssssssssssss [ 78%]
+sss.s............................sssssssssssssssssssssssssssssssssssssss [ 81%]
+ssssssssssssssssss...................................................... [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+............................................................s....s..ss.. [ 98%]
+.................................                                        [100%]
+=================================== FAILURES ===================================
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[cancel-unsupported] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7611413d7050>, UUID('25fac72f-3c84-451f-b43d-561b11a42c6b'), '3c0043e2-b3a2-4254-84f5-26a97b8e7ad6')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'cancel', denial = 'unsupported'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x76114180c7d0>
+config = {'id': 'dedecf55-8d79-4783-9dc6-1a16689a1e35', 'kind': 'video', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-07T15:34:21.663429+00:00', 'models': [{'i...: {'support': 'unsupported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'unsupported'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "25fac72f-3c84-451f-b43d-561b11a42c6b", "job_id": "b7957e81-1a84-57ab-9956-211e337e55b1", "stage": "poll", "error_type": "TimeoutException"}
+_ test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities[unsupported] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7611436d13d0>, UUID('aa390668-df00-4543-a28c-77725df2185f'), '8e1d8d12-0110-4468-93c0-0df3267a323d')
+denial = 'unsupported'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7611979458e0>
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    def test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities(project, denial, monkeypatch):
+        store, project_id, session = project
+        pid = str(project_id)
+        configs = configure_tools(store, H3)
+        config = configs.list()[0]
+        source = upload(store, pid, session, 'poster.png', png((64, 36)))
+        declaration = document('video_generation', 'image_to_video', '/v1/videos', 'video', model=config['modelId'])
+        queries, calls = [], []
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        transport = httpx.MockTransport(video_server(calls, hold=True))
+        async def run():
+            first = ToolTasks(store.local, configs, CreationToolAssets(store), projects=store,
+                transport=transport, poll_interval=.01, concurrency=1, availability=availability)
+            second = None
+            await first.limit.acquire()
+            try:
+                value = {'id': str(uuid4()), 'tool': 'dynamic-poster', 'sourceAssetIds': [source], 'parameters': {}}
+                accepted = await first.submit(pid, value, session)
+                frozen = json.dumps(accepted['modelSnapshots'], sort_keys=True)
+                deny_new_work(availability, config, declaration, denial)
+                first.limit.release()
+                async with asyncio.timeout(5):
+                    while ('GET', '/v1/videos/video_1') not in calls:
+                        await asyncio.sleep(.01)
+                await first.close()
+                from opendirector.integrations import capability_probe
+                old_identity = capability_probe.identity(config)
+                monkeypatch.setattr(capability_probe, '_IDENTITY_KEY', b'restarted-process-test-key' * 2)
+                assert capability_probe.identity(config) != old_identity
+                second = ToolTasks(store.local, configs, CreationToolAssets(store), projects=store,
+                    transport=transport, poll_interval=0, availability=availability)
+                before = len(calls)
+                await second.recover()
+                assert calls[before:] == [('GET', '/v1/videos/video_1')]
+                recovered = second.get(pid, accepted['id'])
+                assert recovered['status'] == 'interrupted'
+                assert recovered['modelCalls'][0]['externalTaskId'] == 'video_1'
+                assert json.dumps(recovered['modelSnapshots'], sort_keys=True) == frozen
+                before = len(calls)
+                replay = await second.submit(pid, value, session)
+                assert replay['id'] == accepted['id'] and replay['modelCalls'] == recovered['modelCalls']
+                assert len(calls) == before and calls.count(('POST', '/v1/videos')) == 1 and len(queries) == 2
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:331: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x76114146ac60>
+config = {'id': 'e888059c-9436-4840-bc08-5cd83d83ceba', 'kind': 'video', 'url': 'http://gpu:8010/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-07T15:34:26.731889+00:00', 'models': [{'i...: {'support': 'unsupported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'unsupported'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [12] tests/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_windows_git_control_pipe.py:45: Windows desktop control pipe
+SKIPPED [1] tests/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:90: Windows process tree test
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[cancel-unsupported]
+FAILED tests/test_capability_acceptance.py::test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities[unsupported]
+2 failed, 2744 passed, 95 skipped, 1 warning in 799.03s (0:13:19)

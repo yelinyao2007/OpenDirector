@@ -1,0 +1,14 @@
+{
+  "modules": 181,
+  "shards": {
+    "core": 119,
+    "agent-cli": 28,
+    "media": 34
+  },
+  "required": {
+    "tests/test_trace_job_queries.py": "media",
+    "tests/test_wait_outcome.py": "agent-cli",
+    "tests/test_ark_availability.py": "core",
+    "tests/test_ark_plan_models.py": "core"
+  }
+}

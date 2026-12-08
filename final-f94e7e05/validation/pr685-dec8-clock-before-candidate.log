@@ -1,0 +1,840 @@
+FFFFF.FF                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[remote-unsupported] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da1948230>, UUID('b0397461-2424-4a71-93e3-3a48333db88b'), 'aef1006d-55ee-4aad-8f7b-de35aa7bbb5d')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'remote', denial = 'unsupported'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9da1745a00>
+config = {'id': '0d9119a5-1c60-4da1-a83f-3e24cad7d804', 'kind': 'video', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:04.776572+00:00', 'models': [{'i...: {'support': 'unsupported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'unsupported'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "b0397461-2424-4a71-93e3-3a48333db88b", "job_id": "80a62334-2628-5aa6-a7e9-8b53071a9825", "stage": "poll", "error_type": "TimeoutException"}
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[remote-paused] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da1778350>, UUID('5d2b71a2-9bad-416a-af05-163921de4b86'), '40d4536a-1b77-4785-8346-497f90c67306')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'remote', denial = 'paused'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9da17b73b0>
+config = {'id': '858e7f73-27c4-4697-ba5f-df2142e3bcdc', 'kind': 'video', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:07.296267+00:00', 'models': [{'i...n': {'support': 'supported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'paused'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "5d2b71a2-9bad-416a-af05-163921de4b86", "job_id": "37e2fc59-f798-517c-8ef5-dbd5720724d8", "stage": "poll", "error_type": "TimeoutException"}
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[download-unsupported] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da0507740>, UUID('bf5202d0-d910-43d3-944d-969bfe013a1c'), 'd653bbef-c45e-4969-bb5d-001912db9423')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'download', denial = 'unsupported'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9da04d75c0>
+config = {'id': 'f9c3dd84-9a5f-4597-9d96-3742230161c4', 'kind': 'image', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'demo', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:09.789377+00:00', 'models': [{'i...: {'support': 'unsupported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'unsupported'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "bf5202d0-d910-43d3-944d-969bfe013a1c", "job_id": "59b33939-b2cf-5cc1-ad09-6f8b0411e9e7", "stage": "download", "error_type": "TimeoutException"}
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da043ce60>, UUID('6bf05aba-1ccd-4824-8c87-6cc6b6ee6c59'), '02844802-d506-4dd0-bc7b-056602193e46')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'download', denial = 'paused'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9da04b6390>
+config = {'id': 'fe272fc3-f7b7-491e-8112-4b577263ee44', 'kind': 'image', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'demo', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:26.545791+00:00', 'models': [{'i...n': {'support': 'supported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'paused'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "6bf05aba-1ccd-4824-8c87-6cc6b6ee6c59", "job_id": "2c980d98-a99c-523c-a3dd-53d87490786d", "stage": "download", "error_type": "TimeoutException"}
+_ test_accepted_generation_keeps_original_remote_work_after_capability_change[cancel-unsupported] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da04e3a70>, UUID('799361d7-5876-46f6-98f4-75a8317efaed'), 'f0e567a4-e3c4-4ae0-a795-202cb36dc348')
+video = b'\x00\x00\x00 ftypisom\x00\x00\x02\x00isomiso2avc1mp41\x00\x00\x00\x08free\x00\x00\x03\x08mdat\x00\x00\x02\xae\x06\x0...\x00\x00\x00\x00\x00\x00\x00-ilst\x00\x00\x00%\xa9too\x00\x00\x00\x1ddata\x00\x00\x00\x01\x00\x00\x00\x00Lavf60.16.100'
+action = 'cancel', denial = 'unsupported'
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    @pytest.mark.parametrize('action', ['remote', 'download', 'cancel'])
+    def test_accepted_generation_keeps_original_remote_work_after_capability_change(project, video, action, denial):
+        store, pid, session = project
+        kind = 'image' if action == 'download' else 'video'
+        configs = ModelConfigs(store.local.repository)
+        config = configs.save(kind, 'http://127.0.0.1:12345/v1', 'demo' if kind == 'image' else H3[2], '',
+            connection_type='self_hosted', protocol='openai' if kind == 'image' else 'vllm_omni')
+        declaration = document('image_generation' if kind == 'image' else 'video_generation',
+            'text_to_image' if kind == 'image' else 'text_to_video',
+            '/v1/images/generations' if kind == 'image' else '/v1/videos', kind, model=config['modelId'])
+        queries, calls, state = [], [], {'healthy': False}
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        def handle(request):
+            calls.append((request.method, request.url.path))
+            if request.method == 'POST':
+                return httpx.Response(200, json={'data': [{'url': config['url'] + '/result.png'}]} if kind == 'image'
+                                      else {'id': 'accepted-remote-id', 'status': 'queued'})
+            if request.method == 'DELETE':
+                assert request.url.path == '/v1/videos/accepted-remote-id'
+                return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'cancelled'})
+            if not state['healthy']:
+                raise httpx.ReadTimeout('interrupted read', request=request)
+            if request.url.path.endswith('/content') or kind == 'image':
+                return httpx.Response(200, content=png() if kind == 'image' else video)
+            assert request.url.path == '/v1/videos/accepted-remote-id'
+            return httpx.Response(200, json={'id': 'accepted-remote-id', 'status': 'completed'})
+        async def run():
+            first = CreationGeneration(store, configs, availability=availability)
+            first.provider = GenerationProviders(first.store, httpx.MockTransport(handle), poll_interval=0)
+            second = None
+            try:
+                command = generation_command(project, config, prompt='Keep this accepted request')
+                accepted = await first.execute(command, session=session)
+                assert accepted.status == 'accepted'
+                await settled(first)
+                initial = store.snapshot(pid).jobs[0]
+                assert initial.recovery == ('download' if action == 'download' else 'remote')
+                frozen = initial.inputSnapshot.model_dump()
+                await first.close()
+                deny_new_work(availability, config, declaration, denial)
+                state['healthy'] = True
+                reopened = CreationProjects(LocalProjects(store.local.repository))
+                second = CreationGeneration(reopened, configs, availability=availability)
+                second.provider = GenerationProviders(second.store, httpx.MockTransport(handle), poll_interval=0)
+                before = len(calls)
+                if action == 'cancel':
+                    cancel = parse_command(dict(commandId=uuid4(), projectId=pid, type='job.cancel',
+                        expectedVersions=[ver('job', initial)], payload=dict(jobId=initial.id)))
+                    receipt = await second.execute(cancel, session=session)
+                    assert receipt.status == 'applied'
+                    assert await second.execute(cancel, session=session) == receipt
+                    assert calls[before:] == [('DELETE', '/v1/videos/accepted-remote-id')]
+                else:
+                    await second.start()
+                    await settled(second)
+                    assert calls[before:] == ([('GET', '/v1/result.png')] if kind == 'image' else
+                        [('GET', '/v1/videos/accepted-remote-id'), ('GET', '/v1/videos/accepted-remote-id/content')])
+                final = reopened.snapshot(pid)
+                assert len(final.jobs) == 1 and final.jobs[0].id == accepted.jobIds[0]
+                assert final.jobs[0].status == ('cancelled' if action == 'cancel' else 'succeeded')
+                assert final.jobs[0].externalTaskId == initial.externalTaskId
+                assert final.jobs[0].inputSnapshot.model_dump() == frozen
+                assert len(final.results) == (0 if action == 'cancel' else 1)
+                assert sum(method == 'POST' for method, _ in calls) == 1 and len(queries) == 2
+                count = len(calls)
+                assert second.prepare(command, session=session) == accepted and len(calls) == count
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:270: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9da043d280>
+config = {'id': '579537f6-4cb8-450b-8d33-174772f7f9a1', 'kind': 'video', 'url': 'http://127.0.0.1:12345/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:11.816801+00:00', 'models': [{'i...: {'support': 'unsupported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'unsupported'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    opendirector.integrations.generation_errors:generation_errors.py:181 model.error {"project_id": "799361d7-5876-46f6-98f4-75a8317efaed", "job_id": "9dea3907-51b5-59bd-8c2c-bd2b80cd4c79", "stage": "poll", "error_type": "TimeoutException"}
+_ test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities[unsupported] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da043cfe0>, UUID('178961a1-586b-4d85-8654-d8ff136dbac3'), '2211ab82-f8d7-4281-ad04-8e5955c675ea')
+denial = 'unsupported'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e9da0667710>
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    def test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities(project, denial, monkeypatch):
+        store, project_id, session = project
+        pid = str(project_id)
+        configs = configure_tools(store, H3)
+        config = configs.list()[0]
+        source = upload(store, pid, session, 'poster.png', png((64, 36)))
+        declaration = document('video_generation', 'image_to_video', '/v1/videos', 'video', model=config['modelId'])
+        queries, calls = [], []
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        transport = httpx.MockTransport(video_server(calls, hold=True))
+        async def run():
+            first = ToolTasks(store.local, configs, CreationToolAssets(store), projects=store,
+                transport=transport, poll_interval=.01, concurrency=1, availability=availability)
+            second = None
+            await first.limit.acquire()
+            try:
+                value = {'id': str(uuid4()), 'tool': 'dynamic-poster', 'sourceAssetIds': [source], 'parameters': {}}
+                accepted = await first.submit(pid, value, session)
+                frozen = json.dumps(accepted['modelSnapshots'], sort_keys=True)
+                deny_new_work(availability, config, declaration, denial)
+                first.limit.release()
+                async with asyncio.timeout(5):
+                    while ('GET', '/v1/videos/video_1') not in calls:
+                        await asyncio.sleep(.01)
+                await first.close()
+                from opendirector.integrations import capability_probe
+                old_identity = capability_probe.identity(config)
+                monkeypatch.setattr(capability_probe, '_IDENTITY_KEY', b'restarted-process-test-key' * 2)
+                assert capability_probe.identity(config) != old_identity
+                second = ToolTasks(store.local, configs, CreationToolAssets(store), projects=store,
+                    transport=transport, poll_interval=0, availability=availability)
+                before = len(calls)
+                await second.recover()
+                assert calls[before:] == [('GET', '/v1/videos/video_1')]
+                recovered = second.get(pid, accepted['id'])
+                assert recovered['status'] == 'interrupted'
+                assert recovered['modelCalls'][0]['externalTaskId'] == 'video_1'
+                assert json.dumps(recovered['modelSnapshots'], sort_keys=True) == frozen
+                before = len(calls)
+                replay = await second.submit(pid, value, session)
+                assert replay['id'] == accepted['id'] and replay['modelCalls'] == recovered['modelCalls']
+                assert len(calls) == before and calls.count(('POST', '/v1/videos')) == 1 and len(queries) == 2
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:331: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9df3d599a0>
+config = {'id': '0a54b2bb-786a-429c-a6bb-73be511d5608', 'kind': 'video', 'url': 'http://gpu:8010/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:32.454548+00:00', 'models': [{'i...: {'support': 'unsupported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'unsupported'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+_ test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities[paused] _
+
+project = (<opendirector.infrastructure.creation_projects.CreationProjects object at 0x7e9da04b5af0>, UUID('304d94a3-e37b-4a29-8ebf-2ff99e703858'), 'abd50d95-a7ac-4fb3-b7b1-c0fda0ecf0d6')
+denial = 'paused'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e9da04b6ff0>
+
+    @pytest.mark.parametrize('denial', ['unsupported', 'paused'])
+    def test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities(project, denial, monkeypatch):
+        store, project_id, session = project
+        pid = str(project_id)
+        configs = configure_tools(store, H3)
+        config = configs.list()[0]
+        source = upload(store, pid, session, 'poster.png', png((64, 36)))
+        declaration = document('video_generation', 'image_to_video', '/v1/videos', 'video', model=config['modelId'])
+        queries, calls = [], []
+        probe = CapabilityProbe(transport=httpx.MockTransport(lambda request: (
+            queries.append(request) or httpx.Response(200, json=declaration))))
+        availability = ModelAvailability(configs, probe)
+        transport = httpx.MockTransport(video_server(calls, hold=True))
+        async def run():
+            first = ToolTasks(store.local, configs, CreationToolAssets(store), projects=store,
+                transport=transport, poll_interval=.01, concurrency=1, availability=availability)
+            second = None
+            await first.limit.acquire()
+            try:
+                value = {'id': str(uuid4()), 'tool': 'dynamic-poster', 'sourceAssetIds': [source], 'parameters': {}}
+                accepted = await first.submit(pid, value, session)
+                frozen = json.dumps(accepted['modelSnapshots'], sort_keys=True)
+                deny_new_work(availability, config, declaration, denial)
+                first.limit.release()
+                async with asyncio.timeout(5):
+                    while ('GET', '/v1/videos/video_1') not in calls:
+                        await asyncio.sleep(.01)
+                await first.close()
+                from opendirector.integrations import capability_probe
+                old_identity = capability_probe.identity(config)
+                monkeypatch.setattr(capability_probe, '_IDENTITY_KEY', b'restarted-process-test-key' * 2)
+                assert capability_probe.identity(config) != old_identity
+                second = ToolTasks(store.local, configs, CreationToolAssets(store), projects=store,
+                    transport=transport, poll_interval=0, availability=availability)
+                before = len(calls)
+                await second.recover()
+                assert calls[before:] == [('GET', '/v1/videos/video_1')]
+                recovered = second.get(pid, accepted['id'])
+                assert recovered['status'] == 'interrupted'
+                assert recovered['modelCalls'][0]['externalTaskId'] == 'video_1'
+                assert json.dumps(recovered['modelSnapshots'], sort_keys=True) == frozen
+                before = len(calls)
+                replay = await second.submit(pid, value, session)
+                assert replay['id'] == accepted['id'] and replay['modelCalls'] == recovered['modelCalls']
+                assert len(calls) == before and calls.count(('POST', '/v1/videos')) == 1 and len(queries) == 2
+                for method in ('prepare', 'prepare_many', 'require'):
+                    getattr(availability, method).assert_not_called()
+            finally:
+                await first.close()
+                if second:
+                    await second.close()
+        try:
+>           asyncio.run(run())
+
+tests/test_capability_acceptance.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/test_capability_acceptance.py:331: in run
+    deny_new_work(availability, config, declaration, denial)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+availability = <opendirector.application.model_availability.ModelAvailability object at 0x7e9da04d6b70>
+config = {'id': '097f6a07-5e65-4a26-ab77-457bb0a22def', 'kind': 'video', 'url': 'http://gpu:8010/v1', 'modelId': 'MiniMaxAI/MiniMax-H3', ...}
+declaration = {'object': 'omni.capabilities', 'schema_version': 1, 'observed_at': '2026-12-08T00:11:33.001549+00:00', 'models': [{'i...n': {'support': 'supported', 'exposure': 'enabled', 'reason_code': 'model_declared', 'profiles': [{...}], ...}}}], ...}
+mode = 'paused'
+
+    def deny_new_work(availability, config, declaration, mode):
+        """Publish real negative evidence before forbidding re-admission calls."""
+        operation = next(iter(declaration['models'][0]['operations'].values()))
+        if mode == 'unsupported':
+            operation['support'] = 'unsupported'
+            for profile in operation['profiles']:
+                profile['support'] = 'unsupported'
+        else:
+            operation['execution']['state'] = 'paused'
+        availability.refresh([config['id']], manual=True)
+        private = availability.configs.resolve(config['id'], config['kind'])
+        request = next(item for item in requests_for(private) if item.profile == operation['profiles'][0]['id'])
+>       assert availability.decision(private, request)['status'] == 'unavailable'
+E       AssertionError: assert 'unknown' == 'unavailable'
+E         
+E         - unavailable
+E         + unknown
+
+tests/test_capability_acceptance.py:223: AssertionError
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[remote-unsupported]
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[remote-paused]
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[download-unsupported]
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[download-paused]
+FAILED tests/test_capability_acceptance.py::test_accepted_generation_keeps_original_remote_work_after_capability_change[cancel-unsupported]
+FAILED tests/test_capability_acceptance.py::test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities[unsupported]
+FAILED tests/test_capability_acceptance.py::test_remote_tool_frozen_execution_recovery_and_replay_ignore_new_capabilities[paused]
+7 failed, 1 passed, 23 deselected, 1 warning in 13.69s

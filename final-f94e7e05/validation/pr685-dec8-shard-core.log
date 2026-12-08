@@ -1,0 +1,87 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+.....................................................................sss [ 47%]
+ssssssssssss............................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+.....................................................................sss [ 78%]
+sssssssssssssss.s............................sssssssssssssssssssssssssss [ 80%]
+ssssssssssssssssssssssssssssss.......................................... [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.......s....s..ss...................................                     [100%]
+=============================== warnings summary ===============================
+../pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /tmp/pr685-main700-wheel-env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [12] tests/test_execution_files.py:112: Windows file namespace
+SKIPPED [1] tests/test_execution_files.py:126: Windows junctions need no symlink privilege
+SKIPPED [1] tests/test_execution_files.py:146: Windows handle sharing
+SKIPPED [1] tests/test_execution_files.py:169: Windows handle sharing
+SKIPPED [1] tests/test_owner_rights.py:112: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:134: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:151: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:167: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:177: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:192: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:215: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:236: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:262: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:284: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:297: requires Windows security descriptors
+SKIPPED [2] tests/test_owner_rights.py:314: requires Windows security descriptors
+SKIPPED [3] tests/test_owner_rights.py:338: requires Windows security descriptors
+SKIPPED [1] tests/test_owner_rights.py:355: requires native Windows ACL inheritance
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:59: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_lifecycle.py:74: requires native Windows ACL and oplock APIs
+SKIPPED [4] tests/test_owner_rights_lifecycle.py:101: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:165: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:197: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:209: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:244: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:306: requires native Windows ACL and oplock APIs
+SKIPPED [8] tests/test_owner_rights_lifecycle.py:346: requires native Windows ACL and oplock APIs
+SKIPPED [2] tests/test_owner_rights_lifecycle.py:458: requires native Windows ACL and oplock APIs
+SKIPPED [12] tests/test_owner_rights_lifecycle.py:533: requires native Windows ACL and oplock APIs
+SKIPPED [1] tests/test_owner_rights_lifecycle.py:731: requires native Windows ACL and oplock APIs
+SKIPPED [11] tests/test_owner_rights_lifecycle.py:776: requires native Windows ACL and oplock APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:28: requires native Windows ACL and file identity APIs
+SKIPPED [3] tests/test_owner_rights_resume.py:58: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:80: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_owner_rights_resume.py:102: requires native Windows ACL and file identity APIs
+SKIPPED [1] tests/test_windows_git_control_pipe.py:45: Windows desktop control pipe
+SKIPPED [1] tests/test_windows_powershell.py:19: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:71: Windows PowerShell test
+SKIPPED [1] tests/test_windows_powershell.py:90: Windows process tree test
+2765 passed, 95 skipped, 1 warning in 864.49s (0:14:24)
